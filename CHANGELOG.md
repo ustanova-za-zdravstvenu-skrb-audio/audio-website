@@ -9,6 +9,12 @@ Kronološki popis svih promjena na web stranici **Ustanove za zdravstvenu skrb A
 
 ---
 
+## 2026-12-03 — GDPR usklađenost (1. dio: fontovi + politika)
+- **Google Fonts → self-host:** fontovi (Fraunces + Inter) više se NE povlače s Google CDN-a nego se poslužuju s vlastitog poslužitelja (`public/fonts/*.woff2` + `public/fonts/fonts.css`, varijabilni, latin + latin-ext za čćšžđ, `font-display: swap`, preload za Inter/Fraunces). Maknute 3 Google `<link>` linije iz `Base.astro`. Razlog: automatsko slanje IP adrese posjetitelja Googleu (SAD) bez privole = GDPR/ePrivacy problem (münchenska presuda). Provjereno: u cijelom `dist/` nema nijednog poziva na `fonts.googleapis`/`fonts.gstatic`.
+- **Politika privatnosti — usklađena:** (1) **jedna pravna osnova** umjesto pomiješane „privola + (b) + (f)" → sad legitimni interes čl. 6(1)(f) za upite / čl. 6(1)(b) za zahtjev za termin (privola maknuta jer je ovdje pogrešan temelj); (2) **konkretan rok čuvanja** („u pravilu do 6 mjeseci"); (3) **točan opis prijenosa izvan EU po svakom obrađivaču** — GitHub/Microsoft je DPF-certificiran (tvrdnja sad istinita), Google Fonts maknut (self-host), FormSubmit opisan pošteno + najavljena zamjena EU-rješenjem (maknuta ranija netočna tvrdnja o „SCC/DPF" jamstvima koje nije imao); (4) precizirano da nema kolačića ni vanjskog sadržaja koji prati, samo tehnički nužna lokalna pohrana.
+- **Napomene uz obrasce:** maknuto „Slanjem prihvaćate obradu" (uokvirivalo kao privolu) → neutralno „Slanjem nam upućujete upit koji obrađujemo radi odgovora…" (naslovnica + /usluge).
+- **Pripremljen EU-relay za formu (još nije uključen):** gotov Cloudflare Worker + upute u `cloudflare-worker/` (Worker na EU-rubu → Brevo FR → doktor@audio.hr; ne traži prebacivanje DNS-a). Aktivira se kad se otvore Cloudflare + Brevo računi; tada forma prelazi s FormSubmita na EU-relay i politika se finalizira. **FormSubmit do tada ostaje živ** (ništa se ne ruši).
+
 ## 2026-12-03 — Hardening: GitHub Actions pinani na commit-SHA
 - **Lanac opskrbe (supply chain):** sve tri GitHub Actions u deploy workflowu pinane s pomičnog taga na **puni commit-SHA** (`actions/checkout` v7.0.1, `withastro/action` v6.1.4, `actions/deploy-pages` v5.0.1). Zašto: deploy job smije pisati na živi sajt; da je netko „premjestio" tag na zlonamjeran commit, mogao bi otrovati objavljenu stranicu. SHA-pin to zatvara. Dependabot i dalje automatski podiže SHA-eve (uz komentar verzije). *(Neovisno potvrdila dva vanjska stručnjaka kao jedini preostali realni put do kompromitacije žive stranice.)*
 
