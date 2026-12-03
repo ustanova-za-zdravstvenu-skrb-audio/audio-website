@@ -9,6 +9,9 @@ Kronološki popis svih promjena na web stranici **Ustanove za zdravstvenu skrb A
 
 ---
 
+## 2026-12-03 — Hardening: GitHub Actions pinani na commit-SHA
+- **Lanac opskrbe (supply chain):** sve tri GitHub Actions u deploy workflowu pinane s pomičnog taga na **puni commit-SHA** (`actions/checkout` v7.0.1, `withastro/action` v6.1.4, `actions/deploy-pages` v5.0.1). Zašto: deploy job smije pisati na živi sajt; da je netko „premjestio" tag na zlonamjeran commit, mogao bi otrovati objavljenu stranicu. SHA-pin to zatvara. Dependabot i dalje automatski podiže SHA-eve (uz komentar verzije). *(Neovisno potvrdila dva vanjska stručnjaka kao jedini preostali realni put do kompromitacije žive stranice.)*
+
 ## 2026-12-03 — Sigurnosno ojačavanje (hardening), 1. dio
 - **404 stranica:** dodana vlastita, brendirana stranica za nepostojeće URL-ove (`src/pages/404.astro`, `noindex`) — do sada je GitHub Pages prikazivao generički „File not found". Sada posjetitelj dobije poruku u stilu sajta + gumbe natrag na naslovnicu / usluge / kontakt.
 - **Ovisnosti (npm audit):** popravljeno 11 sigurnosnih upozorenja (svgo, vite, zod, source-map-js) kroz `npm audit fix` → **0 ranjivosti**. Napomena: sve su bile u build-alatima (Astro/Vite), ne u objavljenom statičkom sajtu, pa nisu utjecale na živu stranicu — ali čistimo radi higijene. Build provjeren (10 stranica, prolazi).
