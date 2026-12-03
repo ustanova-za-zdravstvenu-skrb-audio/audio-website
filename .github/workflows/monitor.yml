@@ -1,7 +1,7 @@
 name: Monitor audio.hr
 
 # Besplatni nadzor žive stranice (bez vanjskog računa).
-# Svakih 30 min: provjeri HTTP 200 + da sadržaj nije prazan + koliko do isteka SSL-a.
+# Svakih 30 min: provjeri HTTP 200 + da sadržaj nije prazan + ključne podstranice + SSL.
 # Ako nešto padne -> job faila -> GitHub pošalje e-mail vlasniku repoa.
 # (UptimeRobot kasnije dodaje nezavisnu vanjsku točku + push notifikaciju.)
 
@@ -12,6 +12,7 @@ on:
 
 permissions:
   contents: read
+  actions: write   # samo za "keep-alive" korak (ponovno uključivanje ovog workflowa)
 
 concurrency:
   group: monitor
@@ -22,6 +23,14 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
+      # GitHub sam GASI zakazane workflowe nakon 60 dana bez aktivnosti u repou.
+      # Ovaj korak ga pri svakom izvođenju ponovno označi uključenim pa se nadzor ne ugasi tiho.
+      - name: Keep-alive (spriječi automatsko gašenje nakon 60 dana)
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X PUT "repos/${{ github.repository }}/actions/workflows/monitor.yml/enable"
+
       - name: Provjeri dostupnost, sadržaj i SSL
         run: |
           set -uo pipefail
@@ -66,6 +75,28 @@ jobs:
           else
             echo "- ❌ Ne mogu pročitati SSL certifikat" >> "$SUM"
             echo "::error::Neuspjelo čitanje SSL certifikata"
+            FAIL=1
+          fi
+
+          # 3b) Ključne podstranice i resursi moraju vraćati 200
+          for p in /usluge/ /ordinacije/ /novosti/ /tim/ /o-nama/ /pravila-privatnosti/ /style.css /fonts/fonts.css; do
+            c=$(curl -sS -o /dev/null -w '%{http_code}' --max-time 20 "https://audio.hr$p" || echo "000")
+            if [ "$c" = "200" ]; then
+              echo "- ✅ $p -> $c" >> "$SUM"
+            else
+              echo "- ❌ $p -> $c (očekivano 200)" >> "$SUM"
+              echo "::error::https://audio.hr$p vratio HTTP $c"
+              FAIL=1
+            fi
+          done
+
+          # 3c) www mora preusmjeriti na apex (301)
+          w=$(curl -sS -o /dev/null -w '%{http_code}' --max-time 20 https://www.audio.hr/ || echo "000")
+          if [ "$w" = "301" ] || [ "$w" = "200" ]; then
+            echo "- ✅ www.audio.hr -> $w" >> "$SUM"
+          else
+            echo "- ❌ www.audio.hr -> $w" >> "$SUM"
+            echo "::error::www.audio.hr vratio HTTP $w"
             FAIL=1
           fi
 

@@ -1,0 +1,5 @@
+# Prijava sigurnosnih propusta na audio.hr
+Contact: mailto:ravnateljstvo@audio.hr
+Expires: 2027-12-01T00:00:00.000Z
+Preferred-Languages: hr, en
+Canonical: https://audio.hr/.well-known/security.txt

@@ -9,6 +9,17 @@ Kronološki popis svih promjena na web stranici **Ustanove za zdravstvenu skrb A
 
 ---
 
+## 2026-12-03 — Hardening, 3. krug (nakon detaljne revizije živog sajta, DNS-a i GitHuba)
+- **`/admin` popravljen:** poveznica na CMS je vodila na stari osobni repo (`roko222211/audio-website`) — izmjene ondje nikad ne bi došle na audio.hr. Sad vodi na živi repo ustanove.
+- **Kanonski URL:** svaka stranica ima `<link rel="canonical">` na `https://audio.hr/...` (tražilice ne indeksiraju kopije sajta); 404 ga nema.
+- **Content-Security-Policy (preko `<meta>`):** GitHub Pages ne može slati sigurnosna HTTP zaglavlja, pa je politika u HTML-u: dopušteni samo vlastiti resursi + slanje obrasca na formsubmit.co; blokirane tuđe skripte, pluginovi, `<base>` otmica i slanje podataka na nepoznate domene. Namjerno labava (`'unsafe-inline'`) jer sajt ima inline skripte. Provjereno u pregledniku: 0 prekršaja, fontovi/slike/slider/izbornik rade. + `referrer` politika. *(HSTS i zaštita od clickjackinga i dalje traže Cloudflare — meta to ne može.)* ⚠️ Kad se forma prebaci na EU-relay, Worker URL treba dodati u `connect-src` (konstanta `csp` u `Base.astro`).
+- **CMS tekst — sigurnije poveznice:** `src/lib/richtext.js` sad dopušta samo `http(s)`, `mailto:`, `tel:` i interne adrese te escapa navodnike (nije moguće ubaciti `javascript:` ni „iskočiti" iz atributa). Postojeći sadržaj nepromijenjen.
+- **`robots.txt`, `sitemap.xml`, `.well-known/security.txt`:** dodani (sitemap se generira sam, uključuje novosti; security.txt upućuje na ravnateljstvo@).
+- **Monitoring proširen:** uz naslovnicu provjerava i 6 podstranica, CSS, fontove i www-preusmjerenje; dodan **keep-alive** korak jer GitHub sam gasi zakazane workflowe nakon 60 dana bez aktivnosti u repou (nadzor bi se tiho ugasio).
+- **EU-relay Worker (još neuključen) ojačan:** prihvaća samo zahtjeve s `Origin: https://audio.hr`, ograničenje učestalosti po IP-u (5 / 10 min), provjera e-mail adrese i duljine polja — da se skriptom ne može potrošiti Brevo kvota i tiho ugasiti obrazac.
+- **GitHub postavke (API, ne dira kod):** zaštita grane `main` sad vrijedi **i za administratore** (`enforce_admins`); Actions ograničene na GitHubove + `withastro/action`, uz **obavezan SHA-pin**; uključeno privatno prijavljivanje ranjivosti.
+- **Nalazi koji čekaju (nisu izvedivi iz koda):** (1) ⚠️ `webmail.`/`ftp.`/`cpanel.audio.hr` pokazuju na GitHub Pages a nisu zauzeti → moguće preuzimanje poddomene; rješenje = obrisati ta 3 DNS zapisa + verificirati domenu u org postavkama (Bluehost cPanel, Drago); (2) org zahtjev za 2FA — API ga ne prima, uključuje se ručno u postavkama orga (oba člana već imaju 2FA); (3) stara kopija na `roko222211.github.io/audio-website` još živa (forma šalje na privatni Gmail) — ugasiti Pages ručno (API ne dopušta).
+
 ## 2026-12-03 — Hardening: besplatni monitoring (GitHub Action)
 - **Nadzor žive stranice bez vanjskog računa:** novi workflow `.github/workflows/monitor.yml` svakih 30 min provjerava: (1) vraća li `audio.hr` HTTP 200, (2) je li sadržaj prisutan (traži „Ustanova za zdravstvenu skrb AUDIO" — hvata prazan/razbijen deploy koji i dalje vraća 200), (3) **koliko dana do isteka SSL certifikata** (alarm ako < 21 dan), + info o http→https redirectu. Ako bilo što padne, job faila → GitHub šalje e-mail vlasniku repoa. Pokriva najveći dio „monitoring" dimenzije odmah i besplatno. *(Napomena: ako padne sam GitHub, Action se neće izvršiti — zato kasnije dolazi UptimeRobot kao nezavisna vanjska točka + push; traži račun = Rokova akcija.)*
 

@@ -17,6 +17,25 @@ const telHref = (s: string): string => {
 
 const [mat, pod] = kontakt.lokacije;
 
+// Kanonski URL (uvijek https://audio.hr/...) — da tražilice ne indeksiraju kopije sajta.
+const canonical = new URL(Astro.url.pathname, Astro.site ?? 'https://audio.hr').href;
+
+// Content-Security-Policy preko <meta> (GitHub Pages ne može slati HTTP zaglavlja).
+// Labava namjerno ('unsafe-inline' — sajt ima inline skripte/stilove); blokira tuđe skripte,
+// pluginove, <base> otmicu i slanje obrasca/podataka na nepoznate domene.
+// NAPOMENA: kad se forma prebaci na EU-relay, dodaj Worker URL u connect-src.
+const csp = [
+  "default-src 'self'",
+  "script-src 'self' 'unsafe-inline'",
+  "style-src 'self' 'unsafe-inline'",
+  "img-src 'self' data: https:",
+  "font-src 'self'",
+  "connect-src 'self' https://formsubmit.co",
+  "object-src 'none'",
+  "base-uri 'self'",
+  "form-action 'self'",
+].join('; ');
+
 // stabilan ključ za "zatvori obavijest" — mijenja se kad se promijeni tekst,
 // pa nova obavijest ponovno iskoči i onima koji su staru zatvorili.
 const dismissKey = (() => {
@@ -30,7 +49,10 @@ const dismissKey = (() => {
 <html lang="hr">
 <head>
 <meta charset="UTF-8" />
+<meta http-equiv="Content-Security-Policy" content={csp} />
+<meta name="referrer" content="strict-origin-when-cross-origin" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+{!noindex && <link rel="canonical" href={canonical} />}
 <title>{title}</title>
 {description && <meta name="description" content={description} />}
 {noindex && <meta name="robots" content="noindex" />}

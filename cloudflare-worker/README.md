@@ -26,6 +26,7 @@ s Worker URL-om:
 var ENDPOINT = 'https://audio-form.<ime>.workers.dev';
 ```
 Handler već šalje `FormData` POST-om i očekuje `{ success: true }` — Worker vraća upravo to, pa ništa drugo ne treba mijenjati. Nakon toga:
+- **u istoj datoteci dodaj Worker URL u `connect-src` unutar CSP-a** (konstanta `csp` na vrhu `Base.astro`) — inače preglednik blokira slanje,
 - testiraj slanje s audio.hr,
 - u `src/pages/pravila-privatnosti.astro` ažuriraj odjeljak „Primatelji": makni opis „u prijelazu", navedi **Cloudflare (Worker)** i **Brevo (Francuska)** kao izvršitelje obrade u EU + obnovi datum,
 - obriši FormSubmit iz teksta.
@@ -33,4 +34,5 @@ Handler već šalje `FormData` POST-om i očekuje `{ success: true }` — Worker
 ## Napomene o privatnosti
 - API ključ je **Worker Secret** — nikad u repou ni u kodu stranice.
 - Podaci se obrađuju u EU (Worker na EU-rubu + Brevo FR). Zatraži DPA od Brevoa (nude ga) i arhiviraj.
+- Worker prihvaća samo zahtjeve s `Origin: https://audio.hr`, ograničava učestalost po IP-u (5 / 10 min) i duljinu polja — da se skriptom ne može potrošiti Brevo kvota. Za tvrđe ograničenje: Cloudflare dashboard → Worker → Rate limiting pravilo.
 - Zadržan honeypot (`_honey`); time-trap ostaje na klijentu.
