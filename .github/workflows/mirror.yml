@@ -1,0 +1,61 @@
+name: Backup mirror (izvan GitHuba)
+
+# Rezervna kopija cijelog repoa (sve grane + tagovi, cijela povijest) na neovisnu platformu
+# (npr. Codeberg, EU). Tako kod i sav CMS sadržaj postoje i izvan GitHuba.
+#
+# NEAKTIVNO dok se ne postave (Settings -> Secrets and variables -> Actions):
+#   Secret   MIRROR_TOKEN  — pristupni token s pravom pisanja na odredišni repo
+#   Variable MIRROR_USER   — korisničko ime na odredištu (npr. roko)
+#   Variable MIRROR_URL    — adresa bez https://, npr. codeberg.org/roko/audio-website-mirror.git
+# Dok toga nema, workflow se uredno preskoči (ne javlja grešku).
+#
+# Provjera vraćanja (kvartalno): kloniraj mirror u prazan folder -> npm ci && npm run build.
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: '17 3 * * 1'   # ponedjeljkom u 03:17 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: mirror
+  cancel-in-progress: false
+
+jobs:
+  mirror:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      MIRROR_TOKEN: ${{ secrets.MIRROR_TOKEN }}
+      MIRROR_USER: ${{ vars.MIRROR_USER }}
+      MIRROR_URL: ${{ vars.MIRROR_URL }}
+    steps:
+      - name: Je li mirror podešen?
+        id: cfg
+        run: |
+          if [ -n "$MIRROR_TOKEN" ] && [ -n "$MIRROR_USER" ] && [ -n "$MIRROR_URL" ]; then
+            echo "ready=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "ready=false" >> "$GITHUB_OUTPUT"
+            echo "Mirror još nije podešen (nedostaje MIRROR_TOKEN / MIRROR_USER / MIRROR_URL) — preskačem." >> "$GITHUB_STEP_SUMMARY"
+          fi
+
+      - name: Checkout (cijela povijest)
+        if: steps.cfg.outputs.ready == 'true'
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Gurni sve grane i tagove na mirror
+        if: steps.cfg.outputs.ready == 'true'
+        run: |
+          set -euo pipefail
+          git fetch --quiet origin '+refs/heads/*:refs/remotes/origin/*' --tags
+          git push --force --prune "https://${MIRROR_USER}:${MIRROR_TOKEN}@${MIRROR_URL}" \
+            'refs/remotes/origin/*:refs/heads/*' 'refs/tags/*:refs/tags/*'
+          echo "✅ Mirror ažuriran: ${MIRROR_URL} ($(git rev-parse --short HEAD))" >> "$GITHUB_STEP_SUMMARY"

@@ -9,6 +9,13 @@ Kronološki popis svih promjena na web stranici **Ustanove za zdravstvenu skrb A
 
 ---
 
+## 2026-12-03 — Hardening, 4. krug (poddomene, backup workflow, čišćenje)
+- **Zatvorena rupa „preuzimanje poddomene" (privremeno rješenje):** `webmail.audio.hr`, `ftp.audio.hr` i `cpanel.audio.hr` pokazuju DNS-om na GitHub Pages, a nitko ih nije držao — bilo tko na GitHubu mogao ih je zauzeti i ondje prikazivati svoj sadržaj. Sad ih drže tri mala repoa u organizaciji ustanove (`sub-webmail`, `sub-ftp`, `sub-cpanel`) koji samo preusmjeravaju na https://audio.hr/. **Ne brisati te repoe dok DNS zapisi postoje.** Trajno rješenje (Bluehost cPanel): obrisati ta tri DNS zapisa + verificirati domenu u postavkama organizacije.
+- **Backup workflow pripremljen (`.github/workflows/mirror.yml`):** na svaki push + tjedno gura sve grane i tagove na neovisnu platformu izvan GitHuba (npr. Codeberg). **Neaktivan dok se ne postave** secret `MIRROR_TOKEN` i varijable `MIRROR_USER`, `MIRROR_URL` — do tada se uredno preskače.
+- **Ažurirana ovisnost:** `@astrojs/markdoc` 2.0.4 → 2.1.5 (Dependabot PR #1). Prije spajanja izgrađeno lokalno: generirani sajt **identičan** prethodnom, 0 ranjivosti.
+- **Obrisana zaostala grana `gh-pages`** (stari staging deploy iz srpnja; Pages je ne koristi jer se objavljuje preko Actions).
+- **Obrisan stari osobni repo** `roko222211/audio-website` (Roko) — njegova javna kopija sajta (stara verzija, forma na privatni Gmail) više ne postoji. Lokalno ostaje samo remote `org`.
+
 ## 2026-12-03 — Hardening, 3. krug (nakon detaljne revizije živog sajta, DNS-a i GitHuba)
 - **`/admin` popravljen:** poveznica na CMS je vodila na stari osobni repo (`roko222211/audio-website`) — izmjene ondje nikad ne bi došle na audio.hr. Sad vodi na živi repo ustanove.
 - **Kanonski URL:** svaka stranica ima `<link rel="canonical">` na `https://audio.hr/...` (tražilice ne indeksiraju kopije sajta); 404 ga nema.
