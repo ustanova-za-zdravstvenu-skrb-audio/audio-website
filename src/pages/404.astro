@@ -1,0 +1,49 @@
+---
+import Base from '../layouts/Base.astro';
+---
+<Base
+  title={'Stranica nije pronađena — Ustanova za zdravstvenu skrb AUDIO'}
+  description={'Tražena stranica ne postoji ili je premještena.'}
+  noindex={true}
+>
+
+<div class="page-hero ph-onama">
+  <div class="container">
+    <p class="crumb"><a href="/">Naslovnica</a> / 404</p>
+    <h1>Stranica nije pronađena</h1>
+  </div>
+</div>
+
+<section class="nf" aria-labelledby="nf-h">
+  <div class="container">
+    <p class="nf-code" aria-hidden="true">404</p>
+    <h2 id="nf-h">Ova stranica ne postoji ili je premještena</h2>
+    <p class="nf-lead">Provjerite adresu ili se vratite na naslovnicu. Ako trebate pomoć, slobodno nas kontaktirajte.</p>
+    <div class="nf-cta">
+      <a class="cta" href="/">Natrag na naslovnicu</a>
+      <a class="cta ghost" href="/usluge">Naše usluge</a>
+      <a class="cta ghost" href="/#kontakt">Kontakt</a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .nf { padding: 64px 0 96px; text-align: center; }
+  .nf-code {
+    font-family: 'Fraunces', Georgia, serif;
+    font-size: clamp(72px, 16vw, 148px);
+    line-height: .9;
+    margin: 0 0 8px;
+    font-weight: 600;
+    background: linear-gradient(135deg, var(--sea, #1c7488), var(--clay, #2f77c4));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    letter-spacing: -.02em;
+  }
+  .nf h2 { font-family: 'Fraunces', Georgia, serif; font-size: clamp(22px, 4vw, 32px); margin: 0 0 14px; font-weight: 600; }
+  .nf-lead { max-width: 52ch; margin: 0 auto 32px; color: var(--muted, #556); line-height: 1.6; }
+  .nf-cta { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+</style>
+
+</Base>

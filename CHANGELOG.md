@@ -9,6 +9,13 @@ Kronološki popis svih promjena na web stranici **Ustanove za zdravstvenu skrb A
 
 ---
 
+## 2026-12-03 — Sigurnosno ojačavanje (hardening), 1. dio
+- **404 stranica:** dodana vlastita, brendirana stranica za nepostojeće URL-ove (`src/pages/404.astro`, `noindex`) — do sada je GitHub Pages prikazivao generički „File not found". Sada posjetitelj dobije poruku u stilu sajta + gumbe natrag na naslovnicu / usluge / kontakt.
+- **Ovisnosti (npm audit):** popravljeno 11 sigurnosnih upozorenja (svgo, vite, zod, source-map-js) kroz `npm audit fix` → **0 ranjivosti**. Napomena: sve su bile u build-alatima (Astro/Vite), ne u objavljenom statičkom sajtu, pa nisu utjecale na živu stranicu — ali čistimo radi higijene. Build provjeren (10 stranica, prolazi).
+- **Dependabot:** dodan `.github/dependabot.yml` (tjedna provjera npm + GitHub Actions ovisnosti, grupirano). GitHub će sam otvarati PR-ove za sigurnosna/verzijska ažuriranja.
+- **GitHub sigurnost (preko API-ja, ne dira kod):** uključeni **secret scanning + push protection** (blokira slučajno gurnuto lozinke/tokene), **Dependabot security updates** (auto-PR za ranjivosti) i **vulnerability alerts**; postavljena **zaštita grane `main`** (blokirano force-push i brisanje grane — direktni deploy-push i dalje radi).
+- ⚠️ **Nije dirano:** e-pošta/MX (Bluehost), DNS, produkcijski sadržaj. Mail i živa stranica rade nepromijenjeno.
+
 ## 2026-09-28
 - **Hero slider:** maknuta akcentna crtica iznad naslova (`.hs-text::before`) — djelovala kao „AI" kliše.
 - **Naslovnica — „Zašto AUDIO":** maknuta kartica „Pristupačna lokacija" (ostaju 3: Briga za pacijente, Iskusni stručnjaci, Moderan dijagnostički centar).
