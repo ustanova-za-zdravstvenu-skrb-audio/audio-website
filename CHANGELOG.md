@@ -9,6 +9,12 @@ Kronološki popis svih promjena na web stranici **Ustanove za zdravstvenu skrb A
 
 ---
 
+## 2026-12-03 — Hardening, 5. krug (nakon neovisnog skena)
+- **Zaštita od clickjackinga (privremena):** kratka skripta u `<head>` (`Base.astro`) — ako je stranica učitana u tuđem okviru (iframe), sadržaj se sakrije i stranica pokuša izaći iz okvira. Provjereno u pregledniku: u tuđem okviru prazno, izravno otvorena radi normalno. Trajno rješenje (HTTP zaglavlje `frame-ancestors`/`X-Frame-Options`) dolazi s Cloudflareom.
+- **GitHub postavke:** deploy okolina `github-pages` — administratori više ne mogu zaobići pravilo „samo grana `main`"; na glavnom repou isključeni Issues i Projects (nisu se koristili; manje površine za spam); u organizaciji uključene sigurnosne zadane postavke za NOVE repoe (Dependabot upozorenja, secret scanning + push protection).
+- **Pomoćni repoi `sub-webmail`/`sub-ftp`/`sub-cpanel`:** isključeni wiki/issues/projects, uključeni secret scanning + push protection + Dependabot upozorenja, zaštićena grana `main` (i za administratore).
+- **Nalaz skena koji NIJE rješiv iz koda (čeka Dragu, cPanel):** stara WordPress stranica audio.hr i dalje radi na Bluehost poslužitelju (nije vidljiva posjetiteljima audio.hr, ali je dostupna preko tehničke adrese hostinga) — treba je sigurnosno kopirati pa obrisati. Detalji i koraci: `_ops/RUNBOOK-audio-poziv-s-Dragom.md`, korak 9.
+
 ## 2026-12-03 — Hardening, 4. krug (poddomene, backup workflow, čišćenje)
 - **Zatvorena rupa „preuzimanje poddomene" (privremeno rješenje):** `webmail.audio.hr`, `ftp.audio.hr` i `cpanel.audio.hr` pokazuju DNS-om na GitHub Pages, a nitko ih nije držao — bilo tko na GitHubu mogao ih je zauzeti i ondje prikazivati svoj sadržaj. Sad ih drže tri mala repoa u organizaciji ustanove (`sub-webmail`, `sub-ftp`, `sub-cpanel`) koji samo preusmjeravaju na https://audio.hr/. **Ne brisati te repoe dok DNS zapisi postoje.** Trajno rješenje (Bluehost cPanel): obrisati ta tri DNS zapisa + verificirati domenu u postavkama organizacije.
 - **Backup workflow pripremljen (`.github/workflows/mirror.yml`):** na svaki push + tjedno gura sve grane i tagove na neovisnu platformu izvan GitHuba (npr. Codeberg). **Neaktivan dok se ne postave** secret `MIRROR_TOKEN` i varijable `MIRROR_USER`, `MIRROR_URL` — do tada se uredno preskače.

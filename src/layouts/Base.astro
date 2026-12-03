@@ -51,6 +51,14 @@ const dismissKey = (() => {
 <meta charset="UTF-8" />
 <meta http-equiv="Content-Security-Policy" content={csp} />
 <meta name="referrer" content="strict-origin-when-cross-origin" />
+<script is:inline>
+  /* Zastita od clickjackinga dok nema HTTP zaglavlja (GitHub Pages ih ne moze slati):
+     ako je stranica ucitana u tudjem okviru, sakrij sadrzaj i pokusaj izaci iz okvira. */
+  if (window.top !== window.self) {
+    document.documentElement.style.display = 'none';
+    try { window.top.location = window.self.location.href; } catch (e) {}
+  }
+</script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 {!noindex && <link rel="canonical" href={canonical} />}
 <title>{title}</title>
