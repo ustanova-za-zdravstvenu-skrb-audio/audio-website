@@ -2,6 +2,12 @@
 node_modules/
 dist/
 .astro/
+# Tajne / okruženje (NIKAD u git)
+.env
+.env.*
+!.env.example
+*.pem
+*.key
 # OS
 .DS_Store
 Thumbs.db
