@@ -1,0 +1,76 @@
+name: Monitor audio.hr
+
+# Besplatni nadzor žive stranice (bez vanjskog računa).
+# Svakih 30 min: provjeri HTTP 200 + da sadržaj nije prazan + koliko do isteka SSL-a.
+# Ako nešto padne -> job faila -> GitHub pošalje e-mail vlasniku repoa.
+# (UptimeRobot kasnije dodaje nezavisnu vanjsku točku + push notifikaciju.)
+
+on:
+  schedule:
+    - cron: '*/30 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: monitor
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Provjeri dostupnost, sadržaj i SSL
+        run: |
+          set -uo pipefail
+          FAIL=0
+          SITE="https://audio.hr/"
+          SUM="$GITHUB_STEP_SUMMARY"
+          echo "## Nadzor audio.hr" >> "$SUM"
+
+          # 1) Naslovnica mora vratiti 200
+          code=$(curl -sS -o /tmp/home.html -w '%{http_code}' --max-time 20 "$SITE" || echo "000")
+          if [ "$code" = "200" ]; then
+            echo "- ✅ HTTP $code" >> "$SUM"
+          else
+            echo "- ❌ HTTP $code (očekivano 200)" >> "$SUM"
+            echo "::error::audio.hr vratio HTTP $code"
+            FAIL=1
+          fi
+
+          # 2) Sadržaj ne smije biti prazan/razbijen (očekivani tekst iz zaglavlja)
+          if grep -q "Ustanova za zdravstvenu skrb AUDIO" /tmp/home.html; then
+            echo "- ✅ Sadržaj prisutan" >> "$SUM"
+          else
+            echo "- ❌ Naslovnica ne sadrži očekivani tekst (prazan/razbijen deploy?)" >> "$SUM"
+            echo "::error::Naslovnica ne sadrži očekivani sadržaj"
+            FAIL=1
+          fi
+
+          # 3) SSL certifikat — koliko dana do isteka (alarm < 21 dan)
+          end=$(echo | openssl s_client -servername audio.hr -connect audio.hr:443 2>/dev/null \
+                | openssl x509 -noout -enddate 2>/dev/null | cut -d= -f2)
+          if [ -n "$end" ]; then
+            end_s=$(date -d "$end" +%s)
+            now_s=$(date +%s)
+            days=$(( (end_s - now_s) / 86400 ))
+            if [ "$days" -ge 21 ]; then
+              echo "- ✅ SSL vrijedi još $days dana ($end)" >> "$SUM"
+            else
+              echo "- ❌ SSL istječe za $days dana ($end)" >> "$SUM"
+              echo "::error::SSL cert istječe za $days dana"
+              FAIL=1
+            fi
+          else
+            echo "- ❌ Ne mogu pročitati SSL certifikat" >> "$SUM"
+            echo "::error::Neuspjelo čitanje SSL certifikata"
+            FAIL=1
+          fi
+
+          # 4) (info, ne ruši) http -> https preusmjerenje
+          r=$(curl -sS -o /dev/null -w '%{http_code}' --max-time 20 http://audio.hr/ || echo "000")
+          echo "- ℹ️ http://audio.hr -> $r (očekivano 301)" >> "$SUM"
+
+          exit $FAIL
