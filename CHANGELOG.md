@@ -14,6 +14,8 @@ Kronološki popis svih promjena na web stranici **Ustanove za zdravstvenu skrb A
 - **Ovisnosti (npm audit):** popravljeno 11 sigurnosnih upozorenja (svgo, vite, zod, source-map-js) kroz `npm audit fix` → **0 ranjivosti**. Napomena: sve su bile u build-alatima (Astro/Vite), ne u objavljenom statičkom sajtu, pa nisu utjecale na živu stranicu — ali čistimo radi higijene. Build provjeren (10 stranica, prolazi).
 - **Dependabot:** dodan `.github/dependabot.yml` (tjedna provjera npm + GitHub Actions ovisnosti, grupirano). GitHub će sam otvarati PR-ove za sigurnosna/verzijska ažuriranja.
 - **GitHub sigurnost (preko API-ja, ne dira kod):** uključeni **secret scanning + push protection** (blokira slučajno gurnuto lozinke/tokene), **Dependabot security updates** (auto-PR za ranjivosti) i **vulnerability alerts**; postavljena **zaštita grane `main`** (blokirano force-push i brisanje grane — direktni deploy-push i dalje radi).
+- **.gitignore:** dodani `.env`, `.env.*`, `*.pem`, `*.key` — da se tajne (lozinke/tokeni/ključevi) nikad slučajno ne gurnu u javni repo.
+- **Provjereno:** nema tajni u postojećem kodu, homepage i dalje 200, nova 404 stranica živa na produkciji.
 - ⚠️ **Nije dirano:** e-pošta/MX (Bluehost), DNS, produkcijski sadržaj. Mail i živa stranica rade nepromijenjeno.
 
 ## 2026-09-28
