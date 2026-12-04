@@ -7,6 +7,7 @@ Web stranica Ustanove za zdravstvenu skrb „AUDIO". Statična stranica izgrađe
 - **Hosting:** GitHub Pages (objava preko GitHub Actions)
 - **CMS:** [Pages CMS](https://app.pagescms.org/) — ulaz preko https://audio.hr/admin
 - **Primopredaja / tko, što, gdje:** [`HANDOVER.md`](HANDOVER.md)
+- **Upute (PDF):** [`upute/`](upute/) — upute za uređivanje sadržaja sa slikama i pregled infrastrukture
 - **Povijest promjena:** [`CHANGELOG.md`](CHANGELOG.md) — svaka promjena se upisuje, najnovije na vrhu
 
 ## Uređivanje sadržaja (bez programiranja)

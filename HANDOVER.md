@@ -26,7 +26,7 @@ Stranica ne koristi bazu podataka, ne sprema podatke o pacijentima i ne postavlj
 
 ## 3. Svakodnevni rad
 
-- **Promjena sadržaja:** https://audio.hr/admin → prijava → uredi → spremi. Objava je automatska (oko 1 minute). Upute: [`README.md`](README.md).
+- **Promjena sadržaja:** https://audio.hr/admin → prijava → uredi → spremi. Objava je automatska (oko 1 minute). Upute sa slikama: [`upute/upute-za-uredjivanje.pdf`](upute/upute-za-uredjivanje.pdf). Pregled sustava: [`upute/infrastruktura.pdf`](upute/infrastruktura.pdf).
 - **Što se ne može kroz CMS** (traži izmjenu koda): tekstovi naslovnog slidera, stranica „O nama", pravila privatnosti, popis privatnih usluga, karte.
 - **Svaka promjena koda** upisuje se u [`CHANGELOG.md`](CHANGELOG.md).
 

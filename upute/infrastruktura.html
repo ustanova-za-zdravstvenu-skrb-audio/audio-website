@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="hr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
+<title>AUDIO — Kako je stranica posložena</title>
+<style>
+  @font-face{font-family:'Tekst';src:url('../public/fonts/inter-latin.woff2') format('woff2');font-weight:100 900}
+  @font-face{font-family:'Tekst';src:url('../public/fonts/inter-latin-ext.woff2') format('woff2');font-weight:100 900;unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+  @font-face{font-family:'Naslov';src:url('../public/fonts/fraunces-latin.woff2') format('woff2');font-weight:100 900}
+  @font-face{font-family:'Naslov';src:url('../public/fonts/fraunces-latin-ext.woff2') format('woff2');font-weight:100 900;unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+  :root{--deep:#0e3a4a;--mid:#155a6e;--accent:#2f77c4;--mark:#8fc1ee;--ink:#122c34;--muted:#54686f;--bg:#f5f8fa;--line:#dbe6ea;--soft:#e9f2fb;--note:#eef6fd}
+  *{box-sizing:border-box}
+  @page{size:A4;margin:14mm 13mm}
+  body{margin:0;font:15.5px/1.62 'Tekst',system-ui,'Segoe UI',sans-serif;color:var(--ink);background:var(--bg)}
+  header{background:var(--deep);color:#fff;padding:38px 24px 34px;border-bottom:5px solid var(--mark)}
+  header>div,main{max-width:860px;margin:auto}
+  .brand{display:flex;align-items:center;gap:13px;margin-bottom:22px}
+  .brand img{width:46px;height:auto;display:block;background:#fff;border-radius:10px;padding:5px}
+  .brand span{font-weight:700;font-size:.92rem;line-height:1.25}
+  .kicker{color:var(--mark);font-weight:700;letter-spacing:.14em;text-transform:uppercase;font-size:.68rem;margin:0 0 6px}
+  h1{font-family:'Naslov',Georgia,serif;font-weight:600;font-size:2.15rem;line-height:1.12;margin:0 0 12px;letter-spacing:-.015em}
+  header p.lead{color:rgba(255,255,255,.86);max-width:62ch;margin:0}
+  .meta{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px;font-size:.72rem}
+  .meta span{border:1px solid rgba(255,255,255,.3);color:rgba(255,255,255,.92);padding:3px 11px;border-radius:999px}
+  main{padding:26px 24px 56px}
+  section{background:#fff;border:1px solid var(--line);border-radius:12px;padding:22px 26px;margin-bottom:16px}
+  h2{font-family:'Naslov',Georgia,serif;font-weight:600;color:var(--deep);font-size:1.32rem;line-height:1.22;margin:0 0 6px;letter-spacing:-.01em}
+  h3{color:var(--mid);font-size:1rem;margin:18px 0 2px}
+  .step{color:var(--accent);font-weight:700;font-size:.7rem;letter-spacing:.12em;text-transform:uppercase}
+  p{margin:8px 0}
+  ol,ul{margin:8px 0 0;padding-left:21px}li{margin:6px 0}
+  code{background:var(--soft);padding:1px 6px;border-radius:5px;font-size:.88em;font-family:Consolas,'Courier New',monospace}
+  kbd{background:#fff;border:1px solid #c5cfd6;border-bottom-width:2px;border-radius:5px;padding:0 6px;font-size:.84em;font-family:inherit}
+  .note{border-left:4px solid var(--mark);background:var(--note);padding:11px 15px;border-radius:0 8px 8px 0;margin-top:13px}
+  .tip{border-left:4px solid var(--accent);background:var(--soft);padding:11px 15px;border-radius:0 8px 8px 0;margin-top:13px}
+  a{color:var(--accent)}
+  figure{margin:15px 0 4px}
+  figure img{width:100%;border:1px solid var(--line);border-radius:9px;display:block}
+  figcaption{font-size:.8rem;color:var(--muted);margin-top:6px;text-align:center}
+  table{width:100%;border-collapse:collapse;margin-top:10px;font-size:.9rem}
+  th{text-align:left;font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);border-bottom:2px solid var(--line);padding:6px 10px 6px 0}
+  td{border-bottom:1px solid var(--line);padding:8px 10px 8px 0;vertical-align:top}
+  tr:last-child td{border-bottom:0}
+  td:first-child{font-weight:600;color:var(--deep);white-space:nowrap}
+  .toc{columns:2;column-gap:28px;font-size:.92rem;padding-left:19px}.toc a{text-decoration:none}.toc li{margin:3px 0;break-inside:avoid}
+  .flow{display:flex;align-items:stretch;gap:0;margin:16px 0 6px}
+  .flow .box{flex:1;border:1.5px solid var(--deep);border-radius:9px;padding:10px 8px;text-align:center;background:#fff}
+  .flow .box b{display:block;color:var(--deep);font-size:.86rem;line-height:1.2}
+  .flow .box i{display:block;font-style:normal;color:var(--muted);font-size:.7rem;line-height:1.3;margin-top:4px}
+  .flow .arr{flex:0 0 22px;display:flex;align-items:center;justify-content:center;color:var(--accent);font-weight:700}
+  .flow .box.on{background:var(--deep)}.flow .box.on b{color:#fff}.flow .box.on i{color:rgba(255,255,255,.8)}
+  .side{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:10px}
+  .side div{border:1.5px dashed var(--mid);border-radius:9px;padding:9px 10px;font-size:.78rem;line-height:1.35;color:var(--muted)}
+  .side b{display:block;color:var(--deep);font-size:.84rem}
+  .ok{color:#1f7a45;font-weight:700}.wait{color:#a86400;font-weight:700}
+  footer{margin-top:26px;border-top:2px solid var(--line);padding-top:14px;color:var(--muted);font-size:.78rem}
+  footer b{color:var(--deep);display:block;font-size:.9rem}
+  @media print{
+    *{-webkit-print-color-adjust:exact !important;print-color-adjust:exact !important}
+    body{background:#fff;font-size:13.6px}
+    header{padding:26px 22px;border-radius:10px}
+    main{padding:14px 0 0}
+    section{padding:15px 20px;margin-bottom:11px}
+    figure,table,.note,.tip,.flow,.side,li,tr{break-inside:avoid;page-break-inside:avoid}
+    figure img{max-width:88%;margin:0 auto}
+    .step{break-after:avoid}
+    h2,h3{break-after:avoid}
+  }
+</style>
+</head>
+<body>
+<header><div>
+  <div class="brand"><img src="slike/logo.png" alt=""><span>Ustanova za zdravstvenu skrb<br>AUDIO</span></div>
+  <p class="kicker">Pregled sustava</p>
+  <h1>Kako je posložena stranica audio.hr</h1>
+  <p class="lead">Od čega se sustav sastoji, što se koristi i gdje, kako izmjena dođe na stranicu, što je štiti i što je još u planu. Pisano za vlasnika stranice i za osobu koja je održava.</p>
+  <div class="meta"><span>Verzija 1.0</span><span>Stanje: 4.12.2026.</span><span>Za ustanovu i održavatelja</span></div>
+</div></header>
+<main>
+
+  <section>
+    <h2>Ukratko</h2>
+    <p>Stranica <strong>audio.hr</strong> je <em>statična</em>: nema bazu podataka ni poslužitelj koji bi se mogao provaliti ili srušiti. Sav sadržaj i kod nalaze se u jednom spremištu (repozitoriju) na GitHubu. Kad urednik nešto promijeni, stranica se sama ponovno izgradi i objavi.</p>
+    <div class="flow"><div class="box"><b>Urednik</b><i>audio.hr/admin</i></div><div class="arr">→</div><div class="box"><b>Pages CMS</b><i>sučelje za uređivanje</i></div><div class="arr">→</div><div class="box on"><b>GitHub repozitorij</b><i>kod, sadržaj, povijest</i></div><div class="arr">→</div><div class="box"><b>GitHub Actions</b><i>izgradnja i provjera</i></div><div class="arr">→</div><div class="box"><b>GitHub Pages</b><i>hosting</i></div><div class="arr">→</div><div class="box"><b>Posjetitelj</b><i>audio.hr</i></div></div>
+    <div class="side">
+      <div><b>Domena i DNS</b>audio.hr → usmjerava posjetitelje na hosting, a poštu na poslužitelj pošte.</div>
+      <div><b>E-pošta @audio.hr</b>Zaseban hosting pošte. Nije dio stranice i ne ovisi o njoj.</div>
+      <div><b>Kontakt obrazac</b>Poruka ide vanjskom servisu koji je prosljeđuje na e-poštu ustanove.</div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Dijelovi sustava</h2>
+    <table>
+      <tr><th>Dio</th><th>Čemu služi</th><th>Gdje je</th><th>Trošak</th></tr>
+      <tr><td>Repozitorij</td><td>Kod, sav sadržaj, slike i potpuna povijest izmjena</td><td>GitHub, organizacija <code>ustanova-za-zdravstvenu-skrb-audio</code>, repozitorij <code>audio-website</code></td><td>0 €</td></tr>
+      <tr><td>Hosting</td><td>Poslužuje stranicu posjetiteljima, uz HTTPS</td><td>GitHub Pages</td><td>0 €</td></tr>
+      <tr><td>Izgradnja i objava</td><td>Nakon svake izmjene gradi stranicu i objavljuje je</td><td>GitHub Actions (<code>deploy-pages.yml</code>)</td><td>0 €</td></tr>
+      <tr><td>Uređivanje</td><td>Obrasci za novosti, kontakt, tim, usluge</td><td>Pages CMS (<code>app.pagescms.org</code>), prijava GitHub računom</td><td>0 €</td></tr>
+      <tr><td>Domena</td><td>Adresa <code>audio.hr</code></td><td>registar .hr domena, na ime ustanove</td><td>prema registru</td></tr>
+      <tr><td>DNS</td><td>Povezuje domenu s hostingom i poštom</td><td>kod pružatelja hostinga pošte</td><td>u sklopu hostinga</td></tr>
+      <tr><td>E-pošta</td><td>Sandučići <code>@audio.hr</code></td><td>zaseban hosting pošte</td><td>prema pružatelju</td></tr>
+      <tr><td>Kontakt obrazac</td><td>Prosljeđuje poruku s obrasca na e-poštu ustanove</td><td>FormSubmit (vanjski servis, SAD)</td><td>0 €</td></tr>
+    </table>
+    <p>Tehnologija: <strong>Astro</strong> (izrada statičnih stranica) i <strong>Markdoc</strong> (tekst novosti). Fontovi i sve slike poslužuju se s vlastite domene.</p>
+  </section>
+
+  <section>
+    <h2>Kako izmjena dođe na stranicu</h2>
+    <ol>
+      <li>Urednik u Pages CMS-u spremi izmjenu.</li>
+      <li>Pages CMS je zapisuje u repozitorij kao novu izmjenu (commit) — s imenom, datumom i točnim sadržajem promjene.</li>
+      <li>GitHub Actions automatski gradi stranicu. Ako izgradnja ne uspije, <strong>živa stranica ostaje na prethodnoj ispravnoj verziji</strong>.</li>
+      <li>Nova verzija se objavljuje na GitHub Pages; traje oko minutu.</li>
+      <li>Nakon objave pokreće se provjera: naslovnica, ključne podstranice, sigurnosni certifikat.</li>
+    </ol>
+    <p>Izmjene koda idu istim putem, samo ih ne radi urednik nego osoba koja održava stranicu.</p>
+  </section>
+
+  <section>
+    <h2>Što štiti stranicu</h2>
+    <table>
+      <tr><th>Zaštita</th><th>Što sprječava</th></tr>
+      <tr><td>Statična stranica</td><td>Nema baze, prijave ni dodataka koje bi netko mogao napasti — za razliku od starog WordPressa.</td></tr>
+      <tr><td>Dvostruka provjera prijave</td><td>Obavezna za sve članove organizacije; ukradena lozinka sama nije dovoljna.</td></tr>
+      <tr><td>Zaštićena glavna grana</td><td>Povijest se ne može obrisati ni prepisati, ni slučajno ni namjerno.</td></tr>
+      <tr><td>Ograničene automatizacije</td><td>Smiju se pokretati samo odobreni alati, zaključani na točnu verziju.</td></tr>
+      <tr><td>Automatska upozorenja</td><td>GitHub javlja ranjivosti u korištenim bibliotekama i sam predlaže ažuriranje.</td></tr>
+      <tr><td>Sigurnosna politika sadržaja</td><td>Preglednik odbija tuđe skripte, slanje obrasca na nepoznate adrese i prikaz stranice u tuđem okviru.</td></tr>
+      <tr><td>Bez kolačića i praćenja</td><td>Stranica ne postavlja kolačiće i ne šalje podatke posjetitelja oglašivačima.</td></tr>
+    </table>
+  </section>
+
+  <section>
+    <h2>Nadzor i rezervna kopija</h2>
+    <table>
+      <tr><th>Što</th><th>Stanje</th><th>Opis</th></tr>
+      <tr><td>Provjera nakon objave</td><td><span class="ok">radi</span></td><td>Poslije svake objave provjerava se da stranica i ključne podstranice rade.</td></tr>
+      <tr><td>Povijest u repozitoriju</td><td><span class="ok">radi</span></td><td>Svaka izmjena ostaje zapisana i može se vratiti jednim klikom (<em>Revert</em>).</td></tr>
+      <tr><td>Probno vraćanje</td><td><span class="ok">provjereno</span></td><td>Iz svježe kopije repozitorija izgrađena je stranica istovjetna živoj (prosinac 2026.).</td></tr>
+      <tr><td>Stalni vanjski nadzor</td><td><span class="wait">u pripremi</span></td><td>Servis koji svakih nekoliko minuta provjerava stranicu i šalje alarm. Čeka zaseban račun ustanove.</td></tr>
+      <tr><td>Kopija izvan GitHuba</td><td><span class="wait">u pripremi</span></td><td>Automatska kopija cijelog repozitorija na neovisnu platformu u EU. Pripremljena, čeka račun.</td></tr>
+    </table>
+  </section>
+
+  <section>
+    <h2>Osobni podaci</h2>
+    <ul>
+      <li>Stranica <strong>ne sprema</strong> nikakve podatke o pacijentima ni posjetiteljima.</li>
+      <li>Jedino mjesto gdje posjetitelj upisuje podatke je <strong>kontakt obrazac</strong> (ime, e-mail, poruka). Poruku vanjski servis prosljeđuje na e-poštu ustanove; na stranici se ne čuva.</li>
+      <li>To je opisano u pravilima privatnosti na stranici.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Što je u planu</h2>
+    <table>
+      <tr><th>Promjena</th><th>Zašto</th></tr>
+      <tr><td>Hosting i DNS na Cloudflare</td><td>Prava sigurnosna zaglavlja, zaštita od napada, DNS odvojen od pošte; repozitorij tada može biti privatan.</td></tr>
+      <tr><td>Obrazac preko pružatelja u EU</td><td>Poruke s obrasca više ne bi izlazile iz Europske unije.</td></tr>
+      <tr><td>Vanjski nadzor i kopija</td><td>Alarm kad stranica padne i kopija koja ne ovisi o GitHubu.</td></tr>
+      <tr><td>Gašenje starog hostinga</td><td>Stara WordPress stranica više nije potrebna; pošta se rješava zasebno.</td></tr>
+    </table>
+  </section>
+
+  <section>
+    <h2>Gdje je što u repozitoriju</h2>
+    <table>
+      <tr><th>Mapa / datoteka</th><th>Sadržaj</th></tr>
+      <tr><td><code>upute/</code></td><td>Ovaj dokument i upute za uređivanje sadržaja.</td></tr>
+      <tr><td><code>HANDOVER.md</code></td><td>Primopredaja: vlasništvo, računi, održavanje, što raditi kad nešto pođe po zlu.</td></tr>
+      <tr><td><code>CHANGELOG.md</code></td><td>Popis svih promjena, najnovije na vrhu.</td></tr>
+      <tr><td><code>README.md</code></td><td>Tehničke upute za osobu koja održava stranicu.</td></tr>
+      <tr><td><code>src/</code>, <code>public/</code></td><td>Stranice, sadržaj, slike, izgled.</td></tr>
+      <tr><td><code>.github/workflows/</code></td><td>Objava, nadzor i rezervna kopija.</td></tr>
+    </table>
+  </section>
+
+  <footer><b>Ustanova za zdravstvenu skrb AUDIO</b>Interni dokument — pregled sustava · Verzija 1.0 · 4.12.2026. · Detalji i postupci: HANDOVER.md</footer>
+</main>
+</body>
+</html>

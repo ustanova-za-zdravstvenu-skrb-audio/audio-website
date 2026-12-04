@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="hr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
+<title>AUDIO — Upute za uređivanje sadržaja</title>
+<style>
+  @font-face{font-family:'Tekst';src:url('../public/fonts/inter-latin.woff2') format('woff2');font-weight:100 900}
+  @font-face{font-family:'Tekst';src:url('../public/fonts/inter-latin-ext.woff2') format('woff2');font-weight:100 900;unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+  @font-face{font-family:'Naslov';src:url('../public/fonts/fraunces-latin.woff2') format('woff2');font-weight:100 900}
+  @font-face{font-family:'Naslov';src:url('../public/fonts/fraunces-latin-ext.woff2') format('woff2');font-weight:100 900;unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+  :root{--deep:#0e3a4a;--mid:#155a6e;--accent:#2f77c4;--mark:#8fc1ee;--ink:#122c34;--muted:#54686f;--bg:#f5f8fa;--line:#dbe6ea;--soft:#e9f2fb;--note:#eef6fd}
+  *{box-sizing:border-box}
+  @page{size:A4;margin:14mm 13mm}
+  body{margin:0;font:15.5px/1.62 'Tekst',system-ui,'Segoe UI',sans-serif;color:var(--ink);background:var(--bg)}
+  header{background:var(--deep);color:#fff;padding:38px 24px 34px;border-bottom:5px solid var(--mark)}
+  header>div,main{max-width:860px;margin:auto}
+  .brand{display:flex;align-items:center;gap:13px;margin-bottom:22px}
+  .brand img{width:46px;height:auto;display:block;background:#fff;border-radius:10px;padding:5px}
+  .brand span{font-weight:700;font-size:.92rem;line-height:1.25}
+  .kicker{color:var(--mark);font-weight:700;letter-spacing:.14em;text-transform:uppercase;font-size:.68rem;margin:0 0 6px}
+  h1{font-family:'Naslov',Georgia,serif;font-weight:600;font-size:2.15rem;line-height:1.12;margin:0 0 12px;letter-spacing:-.015em}
+  header p.lead{color:rgba(255,255,255,.86);max-width:62ch;margin:0}
+  .meta{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px;font-size:.72rem}
+  .meta span{border:1px solid rgba(255,255,255,.3);color:rgba(255,255,255,.92);padding:3px 11px;border-radius:999px}
+  main{padding:26px 24px 56px}
+  section{background:#fff;border:1px solid var(--line);border-radius:12px;padding:22px 26px;margin-bottom:16px}
+  h2{font-family:'Naslov',Georgia,serif;font-weight:600;color:var(--deep);font-size:1.32rem;line-height:1.22;margin:0 0 6px;letter-spacing:-.01em}
+  h3{color:var(--mid);font-size:1rem;margin:18px 0 2px}
+  .step{color:var(--accent);font-weight:700;font-size:.7rem;letter-spacing:.12em;text-transform:uppercase}
+  p{margin:8px 0}
+  ol,ul{margin:8px 0 0;padding-left:21px}li{margin:6px 0}
+  code{background:var(--soft);padding:1px 6px;border-radius:5px;font-size:.88em;font-family:Consolas,'Courier New',monospace}
+  kbd{background:#fff;border:1px solid #c5cfd6;border-bottom-width:2px;border-radius:5px;padding:0 6px;font-size:.84em;font-family:inherit}
+  .note{border-left:4px solid var(--mark);background:var(--note);padding:11px 15px;border-radius:0 8px 8px 0;margin-top:13px}
+  .tip{border-left:4px solid var(--accent);background:var(--soft);padding:11px 15px;border-radius:0 8px 8px 0;margin-top:13px}
+  a{color:var(--accent)}
+  figure{margin:15px 0 4px}
+  figure img{width:100%;border:1px solid var(--line);border-radius:9px;display:block}
+  figcaption{font-size:.8rem;color:var(--muted);margin-top:6px;text-align:center}
+  table{width:100%;border-collapse:collapse;margin-top:10px;font-size:.9rem}
+  th{text-align:left;font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);border-bottom:2px solid var(--line);padding:6px 10px 6px 0}
+  td{border-bottom:1px solid var(--line);padding:8px 10px 8px 0;vertical-align:top}
+  tr:last-child td{border-bottom:0}
+  td:first-child{font-weight:600;color:var(--deep);white-space:nowrap}
+  .toc{columns:2;column-gap:28px;font-size:.92rem;padding-left:19px}.toc a{text-decoration:none}.toc li{margin:3px 0;break-inside:avoid}
+  .flow{display:flex;align-items:stretch;gap:0;margin:16px 0 6px}
+  .flow .box{flex:1;border:1.5px solid var(--deep);border-radius:9px;padding:10px 8px;text-align:center;background:#fff}
+  .flow .box b{display:block;color:var(--deep);font-size:.86rem;line-height:1.2}
+  .flow .box i{display:block;font-style:normal;color:var(--muted);font-size:.7rem;line-height:1.3;margin-top:4px}
+  .flow .arr{flex:0 0 22px;display:flex;align-items:center;justify-content:center;color:var(--accent);font-weight:700}
+  .flow .box.on{background:var(--deep)}.flow .box.on b{color:#fff}.flow .box.on i{color:rgba(255,255,255,.8)}
+  .side{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:10px}
+  .side div{border:1.5px dashed var(--mid);border-radius:9px;padding:9px 10px;font-size:.78rem;line-height:1.35;color:var(--muted)}
+  .side b{display:block;color:var(--deep);font-size:.84rem}
+  .ok{color:#1f7a45;font-weight:700}.wait{color:#a86400;font-weight:700}
+  footer{margin-top:26px;border-top:2px solid var(--line);padding-top:14px;color:var(--muted);font-size:.78rem}
+  footer b{color:var(--deep);display:block;font-size:.9rem}
+  @media print{
+    *{-webkit-print-color-adjust:exact !important;print-color-adjust:exact !important}
+    body{background:#fff;font-size:13.6px}
+    header{padding:26px 22px;border-radius:10px}
+    main{padding:14px 0 0}
+    section{padding:15px 20px;margin-bottom:11px}
+    figure,table,.note,.tip,.flow,.side,li,tr{break-inside:avoid;page-break-inside:avoid}
+    figure img{max-width:88%;margin:0 auto}
+    .step{break-after:avoid}
+    h2,h3{break-after:avoid}
+  }
+</style>
+</head>
+<body>
+<header><div>
+  <div class="brand"><img src="slike/logo.png" alt=""><span>Ustanova za zdravstvenu skrb<br>AUDIO</span></div>
+  <p class="kicker">Priručnik za urednike web-stranice</p>
+  <h1>Uređivanje sadržaja stranice audio.hr</h1>
+  <p class="lead">Kratke, praktične upute. Novosti, obavijesnu traku, tim, usluge, kontakte i radno vrijeme mijenjate sami, kroz obrasce — bez programiranja. Izmjena je na stranici za oko minutu.</p>
+  <div class="meta"><span>Verzija 1.0</span><span>Stanje: 4.12.2026.</span><span>Za urednike ustanove</span></div>
+</div></header>
+<main>
+
+  <section>
+    <h2>Sadržaj</h2>
+    <ol class="toc">
+      <li><a href="#prijava">Prijava</a></li>
+      <li><a href="#gdje">Što se gdje uređuje</a></li>
+      <li><a href="#nova">Nova novost</a></li>
+      <li><a href="#slika">Slika u tekstu</a></li>
+      <li><a href="#uredi">Uređivanje i brisanje novosti</a></li>
+      <li><a href="#traka">Obavijesna traka</a></li>
+      <li><a href="#kontakt">Kontakt, ordinacije, radno vrijeme</a></li>
+      <li><a href="#ostalo">Tim, usluge, česta pitanja</a></li>
+      <li><a href="#objava">Kako izmjena dođe na stranicu</a></li>
+      <li><a href="#nemoze">Što se ovdje ne može mijenjati</a></li>
+      <li><a href="#praksa">Dobra praksa</a></li>
+    </ol>
+  </section>
+
+  <section id="prijava">
+    <span class="step">Korak 1</span>
+    <h2>Prijava</h2>
+    <ol>
+      <li>U preglednik upišite <code>audio.hr/admin</code>.</li>
+      <li>Prijavite se svojim <strong>GitHub računom</strong> (isti račun kojim ste član organizacije ustanove).</li>
+      <li>Otvara se popis <strong>Novosti</strong>. Lijevo je izbornik sa svim dijelovima stranice koje možete uređivati.</li>
+    </ol>
+    <figure><img src="slike/novosti-popis.jpg" alt="Popis novosti u sustavu za uređivanje, s izbornikom lijevo i gumbom New entry gore desno"><figcaption>Početni zaslon: lijevo izbornik, gore desno <strong>New entry</strong> za novu objavu.</figcaption></figure>
+    <div class="tip"><strong>Prvi put</strong> GitHub pita smije li aplikacija <em>Pages CMS</em> pristupiti repozitoriju — kliknite <strong>Authorize</strong>. To se traži samo jednom.</div>
+    <div class="note">GitHub pri prijavi traži i drugi korak provjere (kod s mobitela). Bez toga se u organizaciju ne može ući.</div>
+  </section>
+
+  <section id="gdje">
+    <span class="step">Korak 2</span>
+    <h2>Što se gdje uređuje</h2>
+    <table>
+      <tr><th>U izborniku</th><th>Što mijenja na stranici</th></tr>
+      <tr><td>Novosti</td><td>Objave na stranici <code>/novosti</code> i najnovije na naslovnici.</td></tr>
+      <tr><td>Obavijesna traka</td><td>Traka s kratkom porukom na vrhu <strong>svih</strong> stranica (npr. promjena radnog vremena).</td></tr>
+      <tr><td>Tim</td><td>Popis djelatnika: ime, titula, dodatna oznaka, fotografija.</td></tr>
+      <tr><td>Usluge (naslovnica)</td><td>Popis usluga na naslovnoj stranici.</td></tr>
+      <tr><td>Kontakt i ordinacije</td><td>Adrese, telefoni, e-mail adrese i radno vrijeme — na cijeloj stranici odjednom.</td></tr>
+      <tr><td>HZZO usluge i FAQ</td><td>Opisi usluga i česta pitanja na stranici <code>/usluge</code>.</td></tr>
+      <tr><td>Media</td><td>Sve učitane slike.</td></tr>
+    </table>
+    <div class="note">Stavke pod <strong>Admin</strong> (Configuration, Collaborators, Roles…) nisu za svakodnevni rad — ne mijenjajte ih.</div>
+  </section>
+
+  <section id="nova">
+    <span class="step">Korak 3</span>
+    <h2>Nova novost</h2>
+    <ol>
+      <li>U izborniku odaberite <strong>Novosti</strong>, pa gore desno <strong>New entry</strong>.</li>
+      <li>Ispunite polja:
+        <ul>
+          <li><strong>Naslov</strong> — obavezno.</li>
+          <li><strong>Datum objave</strong> — obavezno; ponuđen je današnji.</li>
+          <li><strong>Kratki sažetak</strong> — jedna do dvije rečenice (najviše 300 znakova); vidi se na popisu novosti.</li>
+          <li><strong>Naslovna slika</strong> — po želji: <strong>Upload</strong> za novu ili <strong>Select</strong> za već učitanu.</li>
+          <li><strong>Sadržaj</strong> — obavezno; glavni tekst.</li>
+        </ul>
+      </li>
+      <li>Gore desno kliknite <strong>Create entry</strong>.</li>
+    </ol>
+    <figure><img src="slike/nova-novost.jpg" alt="Obrazac za novu novost s poljima Naslov, Datum objave, Kratki sažetak i Naslovna slika"><figcaption>Obrazac za novu novost. <strong>Cancel</strong> zatvara obrazac bez spremanja.</figcaption></figure>
+  </section>
+
+  <section id="slika">
+    <span class="step">Korak 4</span>
+    <h2>Slika u tekstu</h2>
+    <p>U polju <strong>Sadržaj</strong> upišite kosu crtu <kbd>/</kbd> i s popisa odaberite <strong>Image</strong>. Isti popis nudi i naslove, popise i tablicu. Sliku možete i povući mišem u tekst ili zalijepiti s <kbd>Ctrl</kbd>+<kbd>V</kbd>.</p>
+    <figure><img src="slike/slika-izbornik.jpg" alt="Popis naredbi koji se otvara nakon upisa kose crte u polje Sadržaj, s opcijom Image"><figcaption>Nakon <kbd>/</kbd> otvara se popis — <strong>Image</strong> ubacuje sliku u tekst.</figcaption></figure>
+    <div class="tip"><strong>Naslovna slika</strong> je jedna i stoji uz objavu; slika ubačena preko <kbd>/</kbd> nalazi se unutar teksta i može ih biti više.</div>
+  </section>
+
+  <section id="uredi">
+    <span class="step">Korak 5</span>
+    <h2>Uređivanje i brisanje novosti</h2>
+    <ol>
+      <li><strong>Uređivanje:</strong> na popisu kliknite <strong>Edit</strong> uz objavu, promijenite što treba i kliknite <strong>Save</strong>.</li>
+      <li><strong>Brisanje:</strong> kliknite tri točkice <strong>⋮</strong> uz objavu, zatim <strong>Delete</strong> i potvrdite.</li>
+    </ol>
+    <figure><img src="slike/brisanje.jpg" alt="Izbornik s tri točkice uz objavu, s opcijama View on GitHub, Duplicate, Rename i Delete"><figcaption>Izbornik <strong>⋮</strong>: <strong>Duplicate</strong> kopira objavu, <strong>Delete</strong> je briše.</figcaption></figure>
+    <div class="note"><strong>Naslov već objavljene novosti radije ne mijenjajte.</strong> Adresa objave nastaje iz naslova, pa bi stare poveznice (npr. podijeljene na društvenim mrežama) prestale raditi. Opciju <strong>Rename</strong> zato ne koristite.</div>
+    <div class="tip">Obrisana objava nije izgubljena — povijest svih izmjena se čuva i objavu se može vratiti. Javite se osobi koja održava stranicu.</div>
+  </section>
+
+  <section id="traka">
+    <span class="step">Korak 6</span>
+    <h2>Obavijesna traka</h2>
+    <p>Kratka poruka na vrhu svih stranica — za godišnje odmore, promjenu radnog vremena, važne obavijesti pacijentima.</p>
+    <ul>
+      <li><strong>Prikaži traku</strong> — prekidač: uključeno = traka se vidi, isključeno = nema je.</li>
+      <li><strong>Oznaka</strong> — kratka riječ lijevo, npr. „Novost" ili „Obavijest".</li>
+      <li><strong>Tekst obavijesti</strong> — sama poruka; neka stane u jedan do dva retka.</li>
+      <li><strong>Telefon</strong> — po želji; ako je upisan, prikazuje se kao poziv na kraju poruke.</li>
+    </ul>
+    <p>Na kraju kliknite <strong>Save</strong> gore desno.</p>
+    <figure><img src="slike/obavijesna-traka.jpg" alt="Obrazac Obavijesna traka s prekidačem Prikaži traku i poljima Oznaka, Tekst obavijesti i Telefon"><figcaption>Obavijesna traka: prekidač, oznaka, tekst i telefon.</figcaption></figure>
+    <div class="tip">Kad obavijest više ne vrijedi, <strong>isključite prekidač</strong> — tekst ostaje spremljen za sljedeći put.</div>
+  </section>
+
+  <section id="kontakt">
+    <span class="step">Korak 7</span>
+    <h2>Kontakt, ordinacije i radno vrijeme</h2>
+    <p>Jedno mjesto za sve kontaktne podatke. Što ovdje promijenite, mijenja se svugdje na stranici — u zaglavlju, podnožju, na stranici ordinacija i u podacima za tražilice.</p>
+    <ul>
+      <li><strong>Puni naziv ustanove</strong>, <strong>OIB</strong>, <strong>Telefon za privatne usluge</strong>, <strong>E-mail za pravne upite</strong>.</li>
+      <li><strong>Ordinacije / lokacije</strong> — za svaku: naziv, adresa, puna adresa, telefon, e-mail.</li>
+      <li><strong>Karta</strong> — <code>mat</code> za kartu Matične ustanove, <code>pod</code> za kartu Podružnice. Ne mijenjati bez potrebe.</li>
+      <li><strong>Radno vrijeme</strong> — popis redaka; svaki ima <em>Dani</em> (npr. „Ponedjeljak, srijeda"), <em>Vrijeme</em> i po želji <em>Napomenu</em>. Redak se dodaje gumbom ispod popisa, a briše ikonom koša.</li>
+    </ul>
+    <figure><img src="slike/kontakt.jpg" alt="Obrazac Kontakt i ordinacije s poljima Adresa, Puna adresa, Karta, Telefon, E-mail i Radno vrijeme"><figcaption>Podaci jedne ordinacije; ispod je popis redaka radnog vremena.</figcaption></figure>
+    <div class="note">Prije spremanja <strong>dvaput provjerite telefone i radno vrijeme</strong> — pacijenti se na njih oslanjaju, a izmjena je na stranici za oko minutu.</div>
+  </section>
+
+  <section id="ostalo">
+    <span class="step">Korak 8</span>
+    <h2>Tim, usluge i česta pitanja</h2>
+    <h3>Tim</h3>
+    <p>Popis članova. Svaki ima <strong>Ime i prezime</strong> (obavezno), <strong>Titulu / ulogu</strong>, <strong>Dodatnu oznaku</strong> (npr. sudski vještak) i <strong>Fotografiju</strong> (po želji). Redoslijed na stranici jednak je redoslijedu na popisu — retke možete povlačiti.</p>
+    <h3>Usluge (naslovnica)</h3>
+    <p>Popis stavki; svaka ima <strong>Naslov</strong> i po želji kratak <strong>Opis</strong>.</p>
+    <h3>HZZO usluge i FAQ</h3>
+    <p>Dva popisa: <strong>HZZO usluge</strong> (naslov, ikona s ponuđenog popisa, opis) i <strong>Česta pitanja</strong> (pitanje i odgovor). U opisu i odgovoru vrijedi:</p>
+    <ul>
+      <li>novi odlomak = <strong>prazan red</strong> između dva odlomka;</li>
+      <li>poveznica: <code>[tekst poveznice](https://adresa.hr)</code>;</li>
+      <li>podebljano: <code>**tekst**</code>.</li>
+    </ul>
+  </section>
+
+  <section id="objava">
+    <span class="step">Korak 9</span>
+    <h2>Kako izmjena dođe na stranicu</h2>
+    <p>Nakon <strong>Save</strong> ili <strong>Create entry</strong> izmjena se sprema, a stranica se <strong>sama ponovno izgradi i objavi za otprilike jednu do dvije minute</strong>. Ne treba ništa drugo pritisnuti. Zatim otvorite <code>audio.hr</code> i provjerite.</p>
+    <div class="tip">Ako izmjenu ne vidite, pričekajte minutu i osvježite stranicu s <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>R</kbd> (preglednik zna prikazati staru spremljenu verziju).</div>
+  </section>
+
+  <section id="nemoze">
+    <span class="step">Korak 10</span>
+    <h2>Što se ovdje ne može mijenjati</h2>
+    <p>Ovi dijelovi nisu u sustavu za uređivanje i mijenja ih osoba koja održava stranicu:</p>
+    <ul>
+      <li>tekstovi i slike velikog naslovnog prikaza na naslovnici,</li>
+      <li>stranica „O nama",</li>
+      <li>pravila privatnosti,</li>
+      <li>popis privatnih usluga,</li>
+      <li>karte lokacija,</li>
+      <li>izgled stranice (boje, raspored, izbornik).</li>
+    </ul>
+  </section>
+
+  <section id="praksa">
+    <span class="step">Korak 11</span>
+    <h2>Dobra praksa</h2>
+    <ul>
+      <li><strong>Nikad ne unosite podatke o pacijentima</strong> — imena, dijagnoze, nalaze, fotografije na kojima se pacijent može prepoznati. Sve što se ovdje spremi postaje javno.</li>
+      <li>Ne unosite lozinke ni osobne podatke djelatnika koji nisu namijenjeni javnosti.</li>
+      <li>Fotografije prije učitavanja smanjite — dovoljna je širina do <strong>1600 px</strong>.</li>
+      <li>Nakon svake izmjene otvorite stranicu i provjerite kako izgleda, i na mobitelu.</li>
+      <li>Ako nešto ne radi, <strong>nemojte</strong> spremati više puta zaredom. Zapišite što ste mijenjali i poruku koja se pojavila, pa se javite osobi koja održava stranicu.</li>
+    </ul>
+  </section>
+
+  <footer><b>Ustanova za zdravstvenu skrb AUDIO</b>Interni dokument — priručnik za urednike · Verzija 1.0 · 4.12.2026.</footer>
+</main>
+</body>
+</html>
