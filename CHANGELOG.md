@@ -9,6 +9,9 @@ Kronološki popis svih promjena na web stranici **Ustanove za zdravstvenu skrb A
 
 ---
 
+## 2026-12-04 — Nadzor se pokreće i nakon svake objave
+- `monitor.yml` dobio okidač `workflow_run` (nakon „Deploy to GitHub Pages"). Razlog: GitHub u ovom repozitoriju dosad nije pokrenuo **nijedan** zakazani posao (ni `*/30`, ni `7,37`; provjereno do 08:17 UTC), iako ručna pokretanja prolaze. Raspored ostaje u datoteci. Stalni nadzor zato mora biti vanjski (UptimeRobot) — vidi `_ops/AUDIO-koraci-za-Roka.md`, korak 3.
+
 ## 2026-12-04 — Priprema prelaska obrasca na EU-relay
 - **Adresa obrasca na jednom mjestu:** `FORM_ENDPOINT` na vrhu `src/layouts/Base.astro`. Iz nje se izvode i sigurnosna politika (`connect-src`) i skripta obrasca, pa je prelazak na EU-relay izmjena jednog retka. Ponašanje je nepromijenjeno — provjereno u pregledniku (obrazac i dalje šalje na istu adresu, s istim poljima).
 - **Kontrolna lista prelaska:** `cloudflare-worker/CUTOVER.md` — preduvjeti, tri izmjene (adresa, `_headers`, gotov tekst za pravila privatnosti), test i povratak.
