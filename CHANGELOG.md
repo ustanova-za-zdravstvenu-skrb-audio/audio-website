@@ -9,6 +9,9 @@ Kronološki popis svih promjena na web stranici **Ustanove za zdravstvenu skrb A
 
 ---
 
+## 2026-12-04 — Popravljena prečica /admin
+- Pages CMS je promijenio oblik adrese (dodan dio `/github/`), pa je `https://audio.hr/admin` vodio na „Page not found". Adresa u `src/pages/admin.astro` ispravljena; provjereno u pregledniku.
+
 ## 2026-12-04 — Nadzor se pokreće i nakon svake objave
 - `monitor.yml` dobio okidač `workflow_run` (nakon „Deploy to GitHub Pages"). Razlog: GitHub u ovom repozitoriju dosad nije pokrenuo **nijedan** zakazani posao (ni `*/30`, ni `7,37`; provjereno do 08:17 UTC), iako ručna pokretanja prolaze. Raspored ostaje u datoteci. Stalni nadzor zato mora biti vanjski (UptimeRobot) — vidi `_ops/AUDIO-koraci-za-Roka.md`, korak 3.
 
