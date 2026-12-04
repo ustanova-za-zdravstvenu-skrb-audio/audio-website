@@ -112,7 +112,7 @@ Provjera nakon objave: `gh run list` → zadnji „Deploy to GitHub Pages" je ze
 
 Obrazac je u `Base.astro` i šalje se skriptom (`fetch`) na `FORM_ENDPOINT`. Neuspjelo slanje prikazuje se korisniku, uz telefon i e-mail kao rezervu.
 
-FormSubmit obrađuje podatke u SAD-u. Zamjena je pripremljena: Cloudflare Worker u `cloudflare-worker/form-relay.js`; postupak prelaska (adresa, `_headers`, tekst pravila privatnosti, test, povratak) je u `cloudflare-worker/CUTOVER.md`.
+FormSubmit je besplatan servis izvan EU-a: ne navodi pravnu osobu ni mjesto poslužitelja, ne nudi ugovor o obradi podataka, a poruke čuva 30 dana (provjereno 4.12.2026. na formsubmit.co). Zaštita reCAPTCHA je na ovom obrascu isključena (slanje skriptom); ostaje samo skriveno polje protiv robota. Zamjena je pripremljena: Cloudflare Worker u `cloudflare-worker/form-relay.js`; postupak prelaska (adresa, `_headers`, tekst pravila privatnosti, test, povratak) je u `cloudflare-worker/CUTOVER.md`.
 
 Probne poruke završavaju u pravom sandučiću ustanove — slati ih samo uz dogovor.
 

@@ -10,6 +10,7 @@ Kronološki popis svih promjena na web stranici **Ustanove za zdravstvenu skrb A
 ---
 
 ## 2026-12-04 — Mapa `upute/` (PDF upute)
+- **Ispravak u dokumentaciji:** FormSubmit je bio opisan kao servis u SAD-u; provjerom se pokazalo da ne navodi ni pravnu osobu ni mjesto poslužitelja i ne nudi ugovor o obradi. Opis ispravljen u `upute/` i `cloudflare-worker/README.md`.
 - **`upute/tehnicka-dokumentacija.md`** — dokument za osobu koja preuzima održavanje: arhitektura, struktura koda, sadržajni model, objava, sigurnost, obrazac, nadzor, pravila rada, otvorene stavke. `HANDOVER.md` sada imenuje pružatelje (Bluehost, FormSubmit).
 - **Dopuna:** `infrastruktura.pdf` sada imenuje pružatelje: pošta i DNS na Bluehostu, planirana kopija na Codebergu, planirani vanjski nadzor UptimeRobot.
 - **`upute/upute-za-uredjivanje.pdf`** — priručnik za urednike sa slikama zaslona: prijava, novosti, slike, obavijesna traka, tim, usluge, kontakt i radno vrijeme, objava.

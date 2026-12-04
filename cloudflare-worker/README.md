@@ -1,6 +1,6 @@
 # EU-relay za kontakt obrazac (Cloudflare Worker + Brevo)
 
-Zamjenjuje FormSubmit (SAD) rješenjem **unutar EU-a** → puna GDPR usklađenost:
+Zamjenjuje FormSubmit (servis izvan EU-a, bez ugovora o obradi) rješenjem **unutar EU-a** → puna GDPR usklađenost:
 preglednik → Worker (EU-rub) → **Brevo** (Francuska) → e-pošta `doktor@audio.hr`.
 **Ne traži prebacivanje DNS-a na Cloudflare** — Worker radi na `*.workers.dev` URL-u.
 
