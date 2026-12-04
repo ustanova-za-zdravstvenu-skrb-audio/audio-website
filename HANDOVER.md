@@ -18,15 +18,15 @@ Ovaj dokument služi tome da Ustanova za zdravstvenu skrb AUDIO može samostalno
 | Hosting stranice | GitHub Pages | isto | 0 € |
 | Uređivanje sadržaja | Pages CMS (app.pagescms.org), prijava GitHub računom | članovi organizacije | 0 € |
 | Domena `audio.hr` | registracija .hr domene (CARNET / domene.hr) | ustanova | prema CARNET-u |
-| DNS zona | kod pružatelja hostinga e-pošte | ustanova | u sklopu hostinga |
-| E-pošta `@audio.hr` | zaseban hosting e-pošte — **nije dio ove stranice** | ustanova | prema pružatelju |
-| Kontakt obrazac | vanjski servis za prosljeđivanje na e-poštu ustanove | — | 0 € |
+| DNS zona | Bluehost | ustanova | u sklopu hostinga |
+| E-pošta `@audio.hr` | Bluehost — **nije dio ove stranice** | ustanova | prema pružatelju |
+| Kontakt obrazac | FormSubmit → e-pošta ustanove | — | 0 € |
 
 Stranica ne koristi bazu podataka, ne sprema podatke o pacijentima i ne postavlja kolačiće.
 
 ## 3. Svakodnevni rad
 
-- **Promjena sadržaja:** https://audio.hr/admin → prijava → uredi → spremi. Objava je automatska (oko 1 minute). Upute sa slikama: [`upute/upute-za-uredjivanje.pdf`](upute/upute-za-uredjivanje.pdf). Pregled sustava: [`upute/infrastruktura.pdf`](upute/infrastruktura.pdf).
+- **Promjena sadržaja:** https://audio.hr/admin → prijava → uredi → spremi. Objava je automatska (oko 1 minute). Upute sa slikama: [`upute/upute-za-uredjivanje.pdf`](upute/upute-za-uredjivanje.pdf). Pregled sustava: [`upute/infrastruktura.pdf`](upute/infrastruktura.pdf). Tehnička dokumentacija za novog izvođača: [`upute/tehnicka-dokumentacija.md`](upute/tehnicka-dokumentacija.md).
 - **Što se ne može kroz CMS** (traži izmjenu koda): tekstovi naslovnog slidera, stranica „O nama", pravila privatnosti, popis privatnih usluga, karte.
 - **Svaka promjena koda** upisuje se u [`CHANGELOG.md`](CHANGELOG.md).
 
@@ -59,7 +59,7 @@ Stranica ne koristi bazu podataka, ne sprema podatke o pacijentima i ne postavlj
 ## 7. Predaja drugom izvođaču
 
 1. Organizacija → People → pozvati novog izvođača (uloga *Member* s pravom pisanja na repozitorij ili *Owner*).
-2. Uputiti ga na `README.md`, ovaj dokument i `CHANGELOG.md` — sadrže sve potrebno.
+2. Uputiti ga na `upute/tehnicka-dokumentacija.md`, `README.md`, ovaj dokument i `CHANGELOG.md` — sadrže sve potrebno.
 3. Ukloniti prethodnog izvođača iz organizacije.
 
 Nije potrebno ništa seliti: organizacija, repozitorij i domena ostaju isti, pa stranica radi bez prekida.

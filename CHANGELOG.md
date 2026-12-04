@@ -10,6 +10,7 @@ Kronološki popis svih promjena na web stranici **Ustanove za zdravstvenu skrb A
 ---
 
 ## 2026-12-04 — Mapa `upute/` (PDF upute)
+- **`upute/tehnicka-dokumentacija.md`** — dokument za osobu koja preuzima održavanje: arhitektura, struktura koda, sadržajni model, objava, sigurnost, obrazac, nadzor, pravila rada, otvorene stavke. `HANDOVER.md` sada imenuje pružatelje (Bluehost, FormSubmit).
 - **Dopuna:** `infrastruktura.pdf` sada imenuje pružatelje: pošta i DNS na Bluehostu, planirana kopija na Codebergu, planirani vanjski nadzor UptimeRobot.
 - **`upute/upute-za-uredjivanje.pdf`** — priručnik za urednike sa slikama zaslona: prijava, novosti, slike, obavijesna traka, tim, usluge, kontakt i radno vrijeme, objava.
 - **`upute/infrastruktura.pdf`** — pregled sustava: dijelovi i gdje su, put izmjene do stranice, zaštite, nadzor i kopija, osobni podaci, otvorena pitanja.
