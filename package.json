@@ -11,7 +11,8 @@
   },
   "keywords": [],
   "author": "",
-  "license": "ISC",
+  "license": "UNLICENSED",
+  "private": true,
   "homepage": "https://audio.hr",
   "dependencies": {
     "@astrojs/markdoc": "^2.1.5",

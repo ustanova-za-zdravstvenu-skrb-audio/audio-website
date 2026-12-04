@@ -507,3 +507,7 @@ details.faq[open]::details-content,details.svc-acc[open]::details-content{block-
   .news-grid{grid-template-columns:1fr}
   .page-hero{padding:52px 0 46px}
 }
+
+/* Poveznica "Preskoči na sadržaj" — vidljiva samo kad se do nje dođe tipkovnicom (pristupačnost) */
+.skip-link{position:absolute;left:12px;top:-60px;z-index:1000;background:#fff;color:#12303f;padding:10px 16px;border-radius:8px;font-weight:600;text-decoration:none;box-shadow:0 4px 16px rgba(0,0,0,.18);transition:top .15s}
+.skip-link:focus{top:12px}

@@ -20,6 +20,32 @@ const [mat, pod] = kontakt.lokacije;
 // Kanonski URL (uvijek https://audio.hr/...) — da tražilice ne indeksiraju kopije sajta.
 const canonical = new URL(Astro.url.pathname, Astro.site ?? 'https://audio.hr').href;
 
+// Slika za pregled poveznice na društvenim mrežama / u porukama (Open Graph).
+const ogImage = new URL('/images/hero/obiteljska-medicina.jpg', Astro.site ?? 'https://audio.hr').href;
+
+// Strukturirani podaci za tražilice (schema.org) — izvedeni isključivo iz kontakt.json (CMS).
+const clinic = (l: any) => ({
+  '@type': 'MedicalClinic',
+  name: `${kontakt.punNaziv} — ${l.oznaka}`,
+  telephone: telHref(l.telefon),
+  email: l.email,
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: (l.adresa || '').split(',')[0].trim(),
+    addressLocality: 'Zagreb',
+    addressCountry: 'HR',
+  },
+});
+const jsonLd = JSON.stringify({
+  '@context': 'https://schema.org',
+  ...clinic(mat),
+  name: kontakt.punNaziv,
+  url: 'https://audio.hr/',
+  logo: new URL('/images/2024/09/icon-6.png', 'https://audio.hr').href,
+  medicalSpecialty: 'PrimaryCare',
+  department: kontakt.lokacije.slice(1).map(clinic),
+}).replace(/</g, '\u003c');
+
 // Content-Security-Policy preko <meta> (GitHub Pages ne može slati HTTP zaglavlja).
 // Labava namjerno ('unsafe-inline' — sajt ima inline skripte/stilove); blokira tuđe skripte,
 // pluginove, <base> otmicu i slanje obrasca/podataka na nepoznate domene.
@@ -63,14 +89,25 @@ const dismissKey = (() => {
 {!noindex && <link rel="canonical" href={canonical} />}
 <title>{title}</title>
 {description && <meta name="description" content={description} />}
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content={kontakt.punNaziv} />
+<meta property="og:locale" content="hr_HR" />
+<meta property="og:title" content={title} />
+{description && <meta property="og:description" content={description} />}
+{!noindex && <meta property="og:url" content={canonical} />}
+<meta property="og:image" content={ogImage} />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json" set:html={jsonLd} />
 {noindex && <meta name="robots" content="noindex" />}
 <link rel="icon" href="/images/2024/09/cropped-icon-6.png" />
 <link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
 <link rel="preload" href="/fonts/fraunces-latin.woff2" as="font" type="font/woff2" crossorigin />
 <link rel="stylesheet" href="/fonts/fonts.css" />
 <link rel="stylesheet" href="/style.css" />
+<style is:inline>.skip-link{position:absolute;left:12px;top:-60px}</style>
 </head>
 <body>
+<a class="skip-link" href="#sadrzaj">Preskoči na sadržaj</a>
 
 {obavijest?.aktivna && (
   <div class="announce" id="announce" role="region" aria-label="Obavijest">
@@ -114,7 +151,9 @@ const dismissKey = (() => {
   </div>
 </header>
 
+<main id="sadrzaj">
 <slot />
+</main>
 
 <footer class="ft">
   <div class="container ft-top">

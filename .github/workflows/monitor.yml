@@ -1,13 +1,14 @@
 name: Monitor audio.hr
 
 # Besplatni nadzor žive stranice (bez vanjskog računa).
-# Svakih 30 min: provjeri HTTP 200 + da sadržaj nije prazan + ključne podstranice + SSL.
+# Dvaput na sat (u :07 i :37): provjeri HTTP 200 + da sadržaj nije prazan + ključne podstranice + SSL.
 # Ako nešto padne -> job faila -> GitHub pošalje e-mail vlasniku repoa.
 # (UptimeRobot kasnije dodaje nezavisnu vanjsku točku + push notifikaciju.)
 
 on:
   schedule:
-    - cron: '*/30 * * * *'
+    # Namjerno NE na puni sat/pola sata: GitHub u tim terminima odgađa ili preskače zakazane poslove.
+    - cron: '7,37 * * * *'
   workflow_dispatch:
 
 permissions:

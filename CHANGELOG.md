@@ -9,6 +9,15 @@ Kronološki popis svih promjena na web stranici **Ustanove za zdravstvenu skrb A
 
 ---
 
+## 2026-12-04 — Primopredaja, nadzor, metapodaci, pristupačnost (6. krug)
+- **Nadzor — popravljen raspored:** zakazani nadzor se nije pokretao (1,5 h bez ijednog automatskog izvođenja; ručna su prolazila). GitHub odgađa/preskače poslove zakazane točno na puni sat i pola sata, pa je raspored pomaknut na **:07 i :37**.
+- **Primopredaja:** novi [`HANDOVER.md`](HANDOVER.md) (vlasništvo, od čega se sustav sastoji, svakodnevni rad, održavanje, vraćanje iz kopije, što kad nešto pođe po zlu, predaja drugom izvođaču) i [`LICENSE`](LICENSE) (kod i sadržaj su vlasništvo ustanove; iznimke: biblioteke, fontovi, OpenStreetMap). `README.md` prepisan — opisivao je staro probno okruženje. `package.json`: `private` + `UNLICENSED` (umjesto pogrešnog ISC).
+- **Provjera vraćanja (restore-test):** repozitorij kloniran u prazan folder → `npm ci` → `npm run build`: izgradnja prolazi, 18/18 slika i fontova i 14/15 tekstualnih datoteka istovjetno živoj stranici (jedna razlika = prekid veze pri usporedbi, ponovljeno ispod).
+- **Pregled poveznice na društvenim mrežama i u porukama (Open Graph):** naslov, opis i slika — do sada je poveznica na audio.hr u WhatsAppu/Viberu/Facebooku bila bez pregleda.
+- **Strukturirani podaci za tražilice (schema.org `MedicalClinic`):** naziv, adrese, telefoni i e-mail obje lokacije — generiraju se iz `kontakt.json` (CMS), ništa nije upisano ručno.
+- **Pristupačnost:** poveznica „Preskoči na sadržaj" (vidljiva samo pri kretanju tipkovnicom) i oznaka glavnog sadržaja `<main>` na svim stranicama (do sada samo na naslovnici).
+- **Pripremljeno za Cloudflare Pages:** `public/_headers` s pravim sigurnosnim zaglavljima (HSTS, X-Frame-Options, nosniff, Referrer-Policy, Permissions-Policy, CSP s `frame-ancestors`). GitHub Pages datoteku ignorira; stupa na snagu kad se hosting prebaci.
+
 ## 2026-12-03 — Hardening, 5. krug (nakon neovisnog skena)
 - **Zaštita od clickjackinga (privremena):** kratka skripta u `<head>` (`Base.astro`) — ako je stranica učitana u tuđem okviru (iframe), sadržaj se sakrije i stranica pokuša izaći iz okvira. Provjereno u pregledniku: u tuđem okviru prazno, izravno otvorena radi normalno. Trajno rješenje (HTTP zaglavlje `frame-ancestors`/`X-Frame-Options`) dolazi s Cloudflareom.
 - **GitHub postavke:** deploy okolina `github-pages` — administratori više ne mogu zaobići pravilo „samo grana `main`"; na glavnom repou isključeni Issues i Projects (nisu se koristili; manje površine za spam); u organizaciji uključene sigurnosne zadane postavke za NOVE repoe (Dependabot upozorenja, secret scanning + push protection).
