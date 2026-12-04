@@ -86,7 +86,7 @@
     <div class="flow"><div class="box"><b>Urednik</b><i>audio.hr/admin</i></div><div class="arr">→</div><div class="box"><b>Pages CMS</b><i>sučelje za uređivanje</i></div><div class="arr">→</div><div class="box on"><b>GitHub repozitorij</b><i>kod, sadržaj, povijest</i></div><div class="arr">→</div><div class="box"><b>GitHub Actions</b><i>izgradnja i provjera</i></div><div class="arr">→</div><div class="box"><b>GitHub Pages</b><i>hosting</i></div><div class="arr">→</div><div class="box"><b>Posjetitelj</b><i>audio.hr</i></div></div>
     <div class="side">
       <div><b>Domena i DNS</b>audio.hr → usmjerava posjetitelje na hosting, a poštu na poslužitelj pošte.</div>
-      <div><b>E-pošta @audio.hr</b>Zaseban hosting pošte. Nije dio stranice i ne ovisi o njoj.</div>
+      <div><b>E-pošta @audio.hr</b>Na Bluehostu. Nije dio stranice i ne ovisi o njoj.</div>
       <div><b>Kontakt obrazac</b>Poruka ide vanjskom servisu koji je prosljeđuje na e-poštu ustanove.</div>
     </div>
   </section>
@@ -100,8 +100,8 @@
       <tr><td>Izgradnja i objava</td><td>Nakon svake izmjene gradi stranicu i objavljuje je</td><td>GitHub Actions (<code>deploy-pages.yml</code>)</td><td>0 €</td></tr>
       <tr><td>Uređivanje</td><td>Obrasci za novosti, kontakt, tim, usluge</td><td>Pages CMS (<code>app.pagescms.org</code>), prijava GitHub računom</td><td>0 €</td></tr>
       <tr><td>Domena</td><td>Adresa <code>audio.hr</code></td><td>registar .hr domena, na ime ustanove</td><td>prema registru</td></tr>
-      <tr><td>DNS</td><td>Povezuje domenu s hostingom i poštom</td><td>kod pružatelja hostinga pošte</td><td>u sklopu hostinga</td></tr>
-      <tr><td>E-pošta</td><td>Sandučići <code>@audio.hr</code></td><td>zaseban hosting pošte</td><td>prema pružatelju</td></tr>
+      <tr><td>DNS</td><td>Povezuje domenu s hostingom i poštom</td><td>Bluehost (<code>ns1/ns2.bluehost.com</code>) — plan: Cloudflare</td><td>u sklopu Bluehosta</td></tr>
+      <tr><td>E-pošta</td><td>Sandučići <code>@audio.hr</code></td><td>Bluehost (poslužitelj <code>box2160.bluehost.com</code>), ostatak starog hostinga</td><td>Bluehost paket</td></tr>
       <tr><td>Kontakt obrazac</td><td>Prosljeđuje poruku s obrasca na e-poštu ustanove</td><td>FormSubmit (vanjski servis, SAD)</td><td>0 €</td></tr>
     </table>
     <p>Tehnologija: <strong>Astro</strong> (izrada statičnih stranica) i <strong>Markdoc</strong> (tekst novosti). Fontovi i sve slike poslužuju se s vlastite domene.</p>
@@ -140,8 +140,8 @@
       <tr><td>Provjera nakon objave</td><td><span class="ok">radi</span></td><td>Poslije svake objave provjerava se da stranica i ključne podstranice rade.</td></tr>
       <tr><td>Povijest u repozitoriju</td><td><span class="ok">radi</span></td><td>Svaka izmjena ostaje zapisana i može se vratiti jednim klikom (<em>Revert</em>).</td></tr>
       <tr><td>Probno vraćanje</td><td><span class="ok">provjereno</span></td><td>Iz svježe kopije repozitorija izgrađena je stranica istovjetna živoj (prosinac 2026.).</td></tr>
-      <tr><td>Stalni vanjski nadzor</td><td><span class="wait">u pripremi</span></td><td>Servis koji svakih nekoliko minuta provjerava stranicu i šalje alarm. Čeka zaseban račun ustanove.</td></tr>
-      <tr><td>Kopija izvan GitHuba</td><td><span class="wait">u pripremi</span></td><td>Automatska kopija cijelog repozitorija na neovisnu platformu u EU. Pripremljena, čeka račun.</td></tr>
+      <tr><td>Stalni vanjski nadzor</td><td><span class="wait">u pripremi</span></td><td>UptimeRobot — svakih nekoliko minuta provjerava stranicu i šalje alarm. Čeka zaseban račun ustanove.</td></tr>
+      <tr><td>Kopija izvan GitHuba</td><td><span class="wait">u pripremi</span></td><td>Codeberg (Njemačka) — automatska kopija cijelog repozitorija nakon svake izmjene (<code>mirror.yml</code>). Pripremljena, čeka račun.</td></tr>
     </table>
   </section>
 
@@ -161,7 +161,7 @@
       <tr><td>Hosting i DNS na Cloudflare</td><td>Prava sigurnosna zaglavlja, zaštita od napada, DNS odvojen od pošte; repozitorij tada može biti privatan.</td></tr>
       <tr><td>Obrazac preko pružatelja u EU</td><td>Poruke s obrasca više ne bi izlazile iz Europske unije.</td></tr>
       <tr><td>Vanjski nadzor i kopija</td><td>Alarm kad stranica padne i kopija koja ne ovisi o GitHubu.</td></tr>
-      <tr><td>Gašenje starog hostinga</td><td>Stara WordPress stranica više nije potrebna; pošta se rješava zasebno.</td></tr>
+      <tr><td>Gašenje starog hostinga</td><td>Stara WordPress stranica na Bluehostu više nije potrebna, ali pošta <code>@audio.hr</code> je još tamo — prvo treba odlučiti kamo ide pošta.</td></tr>
     </table>
   </section>
 

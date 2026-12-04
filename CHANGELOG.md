@@ -10,6 +10,7 @@ Kronološki popis svih promjena na web stranici **Ustanove za zdravstvenu skrb A
 ---
 
 ## 2026-12-04 — Mapa `upute/` (PDF upute)
+- **Dopuna:** `infrastruktura.pdf` sada imenuje pružatelje: pošta i DNS na Bluehostu, planirana kopija na Codebergu, planirani vanjski nadzor UptimeRobot.
 - **`upute/upute-za-uredjivanje.pdf`** — priručnik za urednike sa slikama zaslona: prijava, novosti, slike, obavijesna traka, tim, usluge, kontakt i radno vrijeme, objava.
 - **`upute/infrastruktura.pdf`** — pregled sustava: dijelovi i gdje su, put izmjene do stranice, zaštite, nadzor i kopija, osobni podaci, otvorena pitanja.
 - PDF-ovi nastaju iz istoimenih `.html` datoteka; obnavljaju se sa `scripts/upute-pdf.bat`. Mapa nije dio objavljene stranice. Poveznice dodane u `README.md` i `HANDOVER.md`.
