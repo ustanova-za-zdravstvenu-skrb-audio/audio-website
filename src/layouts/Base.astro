@@ -46,17 +46,21 @@ const jsonLd = JSON.stringify({
   department: kontakt.lokacije.slice(1).map(clinic),
 }).replace(/</g, '\u003c');
 
+// Kamo kontakt obrazac šalje poruke. JEDINO mjesto koje se mijenja pri prelasku na EU-relay
+// (vidi cloudflare-worker/CUTOVER.md) — CSP ispod i skripta obrasca čitaju ovu vrijednost.
+const FORM_ENDPOINT = 'https://formsubmit.co/ajax/doktor@audio.hr';
+
 // Content-Security-Policy preko <meta> (GitHub Pages ne može slati HTTP zaglavlja).
 // Labava namjerno ('unsafe-inline' — sajt ima inline skripte/stilove); blokira tuđe skripte,
 // pluginove, <base> otmicu i slanje obrasca/podataka na nepoznate domene.
-// NAPOMENA: kad se forma prebaci na EU-relay, dodaj Worker URL u connect-src.
+// connect-src se izvodi iz FORM_ENDPOINT, pa ga pri prelasku na EU-relay ne treba posebno mijenjati.
 const csp = [
   "default-src 'self'",
   "script-src 'self' 'unsafe-inline'",
   "style-src 'self' 'unsafe-inline'",
   "img-src 'self' data: https:",
   "font-src 'self'",
-  "connect-src 'self' https://formsubmit.co",
+  `connect-src 'self' ${new URL(FORM_ENDPOINT).origin}`,
   "object-src 'none'",
   "base-uri 'self'",
   "form-action 'self'",
@@ -106,7 +110,7 @@ const dismissKey = (() => {
 <link rel="stylesheet" href="/style.css" />
 <style is:inline>.skip-link{position:absolute;left:12px;top:-60px}</style>
 </head>
-<body>
+<body data-form-endpoint={FORM_ENDPOINT}>
 <a class="skip-link" href="#sadrzaj">Preskoči na sadržaj</a>
 
 {obavijest?.aktivna && (
@@ -254,7 +258,7 @@ const dismissKey = (() => {
     var form = document.getElementById('kontaktForma');
     if (!form) return;
     var loadedAt = Date.now(); // time-trap: slanje brže od 3s = gotovo sigurno bot
-    var ENDPOINT = 'https://formsubmit.co/ajax/doktor@audio.hr'; // produkcija — upiti idu na doktor@
+    var ENDPOINT = document.body.dataset.formEndpoint; // postavlja se na vrhu ove datoteke (FORM_ENDPOINT)
     var statusEl = document.getElementById('formStatus');
     var btn = form.querySelector('button[type="submit"]');
     function setStatus(msg, cls) { if (statusEl) { statusEl.textContent = msg; statusEl.className = 'form-status' + (cls ? ' ' + cls : ''); } }

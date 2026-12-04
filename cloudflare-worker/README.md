@@ -17,19 +17,8 @@ preglednik → Worker (EU-rub) → **Brevo** (Francuska) → e-pošta `doktor@au
 3. Kopiraj Worker URL (npr. `https://audio-form.<ime>.workers.dev`).
 
 ## Spajanje sa stranicom
-U `src/layouts/Base.astro`, u handleru forme, zamijeni:
-```js
-var ENDPOINT = 'https://formsubmit.co/ajax/doktor@audio.hr';
-```
-s Worker URL-om:
-```js
-var ENDPOINT = 'https://audio-form.<ime>.workers.dev';
-```
-Handler već šalje `FormData` POST-om i očekuje `{ success: true }` — Worker vraća upravo to, pa ništa drugo ne treba mijenjati. Nakon toga:
-- **u istoj datoteci dodaj Worker URL u `connect-src` unutar CSP-a** (konstanta `csp` na vrhu `Base.astro`) — inače preglednik blokira slanje,
-- testiraj slanje s audio.hr,
-- u `src/pages/pravila-privatnosti.astro` ažuriraj odjeljak „Primatelji": makni opis „u prijelazu", navedi **Cloudflare (Worker)** i **Brevo (Francuska)** kao izvršitelje obrade u EU + obnovi datum,
-- obriši FormSubmit iz teksta.
+Točni koraci, gotov tekst za pravila privatnosti, test i povratak: **[`CUTOVER.md`](CUTOVER.md)**.
+Ukratko: u `src/layouts/Base.astro` zamijeniti vrijednost `FORM_ENDPOINT` adresom Workera — skripta obrasca i sigurnosna politika čitaju tu vrijednost.
 
 ## Napomene o privatnosti
 - API ključ je **Worker Secret** — nikad u repou ni u kodu stranice.

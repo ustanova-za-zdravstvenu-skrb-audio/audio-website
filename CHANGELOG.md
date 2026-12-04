@@ -9,6 +9,10 @@ Kronološki popis svih promjena na web stranici **Ustanove za zdravstvenu skrb A
 
 ---
 
+## 2026-12-04 — Priprema prelaska obrasca na EU-relay
+- **Adresa obrasca na jednom mjestu:** `FORM_ENDPOINT` na vrhu `src/layouts/Base.astro`. Iz nje se izvode i sigurnosna politika (`connect-src`) i skripta obrasca, pa je prelazak na EU-relay izmjena jednog retka. Ponašanje je nepromijenjeno — provjereno u pregledniku (obrazac i dalje šalje na istu adresu, s istim poljima).
+- **Kontrolna lista prelaska:** `cloudflare-worker/CUTOVER.md` — preduvjeti, tri izmjene (adresa, `_headers`, gotov tekst za pravila privatnosti), test i povratak.
+
 ## 2026-12-04 — Primopredaja, nadzor, metapodaci, pristupačnost (6. krug)
 - **Nadzor — popravljen raspored:** zakazani nadzor se nije pokretao (1,5 h bez ijednog automatskog izvođenja; ručna su prolazila). GitHub odgađa/preskače poslove zakazane točno na puni sat i pola sata, pa je raspored pomaknut na **:07 i :37**.
 - **Primopredaja:** novi [`HANDOVER.md`](HANDOVER.md) (vlasništvo, od čega se sustav sastoji, svakodnevni rad, održavanje, vraćanje iz kopije, što kad nešto pođe po zlu, predaja drugom izvođaču) i [`LICENSE`](LICENSE) (kod i sadržaj su vlasništvo ustanove; iznimke: biblioteke, fontovi, OpenStreetMap). `README.md` prepisan — opisivao je staro probno okruženje. `package.json`: `private` + `UNLICENSED` (umjesto pogrešnog ISC).
