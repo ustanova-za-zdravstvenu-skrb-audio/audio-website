@@ -46,21 +46,28 @@ const jsonLd = JSON.stringify({
   department: kontakt.lokacije.slice(1).map(clinic),
 }).replace(/</g, '\u003c');
 
-// Kamo kontakt obrazac šalje poruke. JEDINO mjesto koje se mijenja pri prelasku na EU-relay
+// Kamo kontakt obrazac šalje poruke. Mijenja se pri prelasku na vlastiti posrednik
 // (vidi cloudflare-worker/CUTOVER.md) — CSP ispod i skripta obrasca čitaju ovu vrijednost.
 const FORM_ENDPOINT = 'https://formsubmit.co/ajax/doktor@audio.hr';
+
+// Javni ključ Cloudflare Turnstile provjere („jeste li čovjek"). PRAZNO = isključeno: ništa se ne učitava
+// i sigurnosna politika ostaje bez Cloudflareovih adresa. Upisuje se pri prelasku na vlastiti posrednik
+// (cloudflare-worker/CUTOVER.md); pripadajuća tajna je u Workeru, nikad ovdje.
+const TURNSTILE_SITEKEY = '';
+const TURNSTILE_ORIGIN = 'https://challenges.cloudflare.com';
 
 // Content-Security-Policy preko <meta> (GitHub Pages ne može slati HTTP zaglavlja).
 // Labava namjerno ('unsafe-inline' — sajt ima inline skripte/stilove); blokira tuđe skripte,
 // pluginove, <base> otmicu i slanje obrasca/podataka na nepoznate domene.
-// connect-src se izvodi iz FORM_ENDPOINT, pa ga pri prelasku na EU-relay ne treba posebno mijenjati.
+// connect-src se izvodi iz FORM_ENDPOINT, pa ga pri prelasku ne treba posebno mijenjati; Turnstile adrese se dodaju same kad je upisan TURNSTILE_SITEKEY.
 const csp = [
   "default-src 'self'",
-  "script-src 'self' 'unsafe-inline'",
+  `script-src 'self' 'unsafe-inline'${TURNSTILE_SITEKEY ? ' ' + TURNSTILE_ORIGIN : ''}`,
   "style-src 'self' 'unsafe-inline'",
   "img-src 'self' data: https:",
   "font-src 'self'",
   `connect-src 'self' ${new URL(FORM_ENDPOINT).origin}`,
+  ...(TURNSTILE_SITEKEY ? [`frame-src ${TURNSTILE_ORIGIN}`] : []),
   "object-src 'none'",
   "base-uri 'self'",
   "form-action 'self'",
@@ -110,7 +117,7 @@ const dismissKey = (() => {
 <link rel="stylesheet" href="/style.css" />
 <style is:inline>.skip-link{position:absolute;left:12px;top:-60px}</style>
 </head>
-<body data-form-endpoint={FORM_ENDPOINT}>
+<body data-form-endpoint={FORM_ENDPOINT} data-turnstile-sitekey={TURNSTILE_SITEKEY || undefined}>
 <a class="skip-link" href="#sadrzaj">Preskoči na sadržaj</a>
 
 {obavijest?.aktivna && (
@@ -253,7 +260,7 @@ const dismissKey = (() => {
     nums.forEach(function (el) { co.observe(el); });
   })();
 
-  // Kontakt forma -> FormSubmit (AJAX)
+  // Kontakt forma -> adresa iz FORM_ENDPOINT (AJAX)
   (function () {
     var form = document.getElementById('kontaktForma');
     if (!form) return;
@@ -262,11 +269,36 @@ const dismissKey = (() => {
     var statusEl = document.getElementById('formStatus');
     var btn = form.querySelector('button[type="submit"]');
     function setStatus(msg, cls) { if (statusEl) { statusEl.textContent = msg; statusEl.className = 'form-status' + (cls ? ' ' + cls : ''); } }
+
+    // Turnstile provjera — samo ako je u Base.astro upisan TURNSTILE_SITEKEY.
+    // Skripta se učitava tek kad posjetitelj prvi put dotakne obrazac, ne pri otvaranju stranice.
+    var SITEKEY = document.body.dataset.turnstileSitekey || '';
+    var tsBox = null, tsId = null, tsLoading = false;
+    function tsToken() { var i = form.querySelector('[name="cf-turnstile-response"]'); return i ? i.value : ''; }
+    function tsReset() { if (tsId !== null && window.turnstile) { try { window.turnstile.reset(tsId); } catch (e) {} } }
+    function tsLoad() {
+      if (!SITEKEY || tsLoading) return;
+      tsLoading = true;
+      tsBox = document.createElement('div');
+      tsBox.className = 'ts-box';
+      tsBox.style.margin = '4px 0 14px';
+      if (btn) form.insertBefore(tsBox, btn); else form.appendChild(tsBox);
+      window.__audioTsReady = function () {
+        tsId = window.turnstile.render(tsBox, { sitekey: SITEKEY, language: 'hr', theme: 'light' });
+      };
+      var sc = document.createElement('script');
+      sc.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&onload=__audioTsReady';
+      sc.async = true;
+      sc.onerror = function () { tsLoading = false; if (tsBox) { tsBox.remove(); tsBox = null; } };
+      document.head.appendChild(sc);
+    }
+    if (SITEKEY) form.addEventListener('focusin', tsLoad, { once: true });
     form.addEventListener('submit', function (ev) {
       ev.preventDefault();
       var hp = form.querySelector('[name="_honey"]');
       if (hp && hp.value) return;
       if (Date.now() - loadedAt < 3000) { setStatus('Molimo pričekajte trenutak pa pošaljite ponovno.', 'err'); return; }
+      if (SITEKEY && !tsToken()) { tsLoad(); setStatus('Molimo pričekajte da se dovrši provjera iznad gumba pa pošaljite ponovno.', 'err'); return; }
       var f = new FormData(form);
       var vrsta = f.get('vrsta') || '';
       f.append('_subject', 'Upit s web stranice — ' + vrsta);
@@ -285,7 +317,7 @@ const dismissKey = (() => {
         .catch(function () {
           setStatus('Slanje trenutačno nije uspjelo. Nazovite nas ili pokušajte ponovno.', 'err');
         })
-        .finally(function () { if (btn) { btn.disabled = false; btn.textContent = 'Pošalji'; } });
+        .finally(function () { tsReset(); if (btn) { btn.disabled = false; btn.textContent = 'Pošalji'; } });
     });
   })();
 

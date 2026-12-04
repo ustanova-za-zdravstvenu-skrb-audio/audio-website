@@ -35,7 +35,7 @@ Web stranica Ustanove za zdravstvenu skrb „AUDIO". Statična stranica izgrađe
 | Izgled (CSS) | `public/style.css` |
 | Fontovi (poslužuju se s vlastite domene) | `public/fonts/` |
 | Objava, nadzor, rezervna kopija | `.github/workflows/` |
-| EU-relay za kontakt obrazac (pripremljen, još neuključen) | `cloudflare-worker/` |
+| Vlastiti posrednik za kontakt obrazac (pripremljen, još neuključen) | `cloudflare-worker/` |
 | Sigurnosna zaglavlja za Cloudflare Pages (pripremljena) | `public/_headers` |
 
 ## Lokalni rad

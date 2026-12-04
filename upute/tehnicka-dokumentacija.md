@@ -62,7 +62,7 @@ npm run build                # astro build + scripts/prefix-base-path.mjs → di
 | `public/` | Datoteke koje se poslužuju nepromijenjene: `style.css`, `fonts/`, `images/`, `robots.txt`, `.well-known/security.txt`, `CNAME`, `_headers` |
 | `.pages.yml` | Definicija CMS-a: koje zbirke i polja urednik vidi |
 | `.github/workflows/` | `deploy-pages.yml`, `monitor.yml`, `mirror.yml` |
-| `cloudflare-worker/` | Pripremljen EU-relay za obrazac (nije uključen) i `CUTOVER.md` s postupkom prelaska |
+| `cloudflare-worker/` | Pripremljen vlastiti posrednik za obrazac (nije uključen): kod, test, `README.md` i `CUTOVER.md` s postupkom prelaska |
 | `upute/` | Dokumentacija; nije dio objavljene stranice |
 
 ## 5. Sadržajni model (CMS)
@@ -112,7 +112,16 @@ Provjera nakon objave: `gh run list` → zadnji „Deploy to GitHub Pages" je ze
 
 Obrazac je u `Base.astro` i šalje se skriptom (`fetch`) na `FORM_ENDPOINT`. Neuspjelo slanje prikazuje se korisniku, uz telefon i e-mail kao rezervu.
 
-FormSubmit je besplatan servis izvan EU-a: ne navodi pravnu osobu ni mjesto poslužitelja, ne nudi ugovor o obradi podataka, a poruke čuva 30 dana (provjereno 4.12.2026. na formsubmit.co). Zaštita reCAPTCHA je na ovom obrascu isključena (slanje skriptom); ostaje samo skriveno polje protiv robota. Zamjena je pripremljena: Cloudflare Worker u `cloudflare-worker/form-relay.js`; postupak prelaska (adresa, `_headers`, tekst pravila privatnosti, test, povratak) je u `cloudflare-worker/CUTOVER.md`.
+FormSubmit je besplatan servis izvan EU-a: ne navodi pravnu osobu ni mjesto poslužitelja, ne nudi ugovor o obradi podataka, a poruke čuva 30 dana (provjereno 4.12.2026. na formsubmit.co). Zaštita reCAPTCHA je na ovom obrascu isključena (slanje skriptom); ostaje samo skriveno polje protiv robota. Za zdravstvenu ustanovu to je neusklađenost s GDPR-om koju treba ukloniti.
+
+**Zamjena je pripremljena, nije uključena** (`cloudflare-worker/`):
+
+- `form-relay.js` — Cloudflare Worker koji poruku šalje preko **Cloudflare Email Sending** na potvrđenu adresu ustanove. Jedan pružatelj, s ugovorom o obradi; bez API ključa. Rezervni put u istom kodu: Brevo.
+- Provjera **Turnstile** protiv robota. Na stranici se uključuje konstantom `TURNSTILE_SITEKEY` u `Base.astro`; dok je prazna, ništa se ne učitava i sigurnosna politika ne sadrži Cloudflareove adrese. Skripta se učitava tek kad posjetitelj dotakne obrazac.
+- `test.mjs` — 25 provjera logike: `node cloudflare-worker/test.mjs`.
+- `CUTOVER.md` — postupak prelaska (Cloudflare sučelje, dva retka u `Base.astro`, `_headers`, gotov tekst za pravila privatnosti, provjere, povratak).
+
+Uvjet: DNS domene na Cloudflareu. Pravo slanje nije isprobano, jer računa još nema; usluga slanja je u fazi Beta.
 
 Probne poruke završavaju u pravom sandučiću ustanove — slati ih samo uz dogovor.
 
@@ -136,7 +145,7 @@ Probne poruke završavaju u pravom sandučiću ustanove — slati ih samo uz dog
 |---|---|
 | Kopija izvan GitHuba (Codeberg) | namjenski račun ustanove |
 | Vanjski nadzor (UptimeRobot) | namjenski račun ustanove |
-| Obrazac preko EU-relaya umjesto FormSubmita | Cloudflare račun ustanove |
+| Obrazac preko vlastitog posrednika (Cloudflare) umjesto FormSubmita — **prvo nakon selidbe DNS-a** | Cloudflare račun ustanove; DNS na Cloudflareu |
 | Hosting i DNS na Cloudflare; repozitorij tada privatan | Cloudflare račun; promjena nameservera |
 | Gašenje starog hostinga (Bluehost) | odluka kamo ide pošta `@audio.hr` |
 | DMARC s `p=none` na strožu politiku | uređeni SPF/DKIM za poštu |

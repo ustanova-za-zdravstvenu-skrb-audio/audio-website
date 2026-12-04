@@ -1,0 +1,27 @@
+# Postavke Workera za kontakt obrazac (audio.hr).
+# Koristi se samo ako se Worker objavljuje naredbom `npx wrangler deploy` iz ove mape.
+# Objava kroz Cloudflare sučelje (bez naredbenog retka) opisana je u README.md — tada ova datoteka nije potrebna.
+#
+# Tajne NE idu ovdje. Postavljaju se naredbom:
+#   npx wrangler secret put TURNSTILE_SECRET
+# (i BREVO_API_KEY samo ako se koristi rezervni put preko Brevoa).
+
+name = "audio-form"
+main = "form-relay.js"
+compatibility_date = "2026-11-24"
+workers_dev = true
+
+# Dnevnik je isključen: u njega ne smije dospjeti sadržaj poruka.
+[observability]
+enabled = false
+
+# Vezivanje za Cloudflare Email Sending. Usluga je u fazi Beta —
+# oblik ovog bloka provjeriti prema službenim uputama u trenutku postavljanja:
+# https://developers.cloudflare.com/email-service/get-started/send-emails/
+[[send_email]]
+name = "EMAIL"
+
+[vars]
+ALLOW_ORIGIN = "https://audio.hr"
+FROM_EMAIL = "obrazac@audio.hr"
+TO_EMAIL = "doktor@audio.hr"

@@ -1,24 +1,33 @@
 /**
- * AUDIO — EU relay za kontakt obrazac (Cloudflare Worker).
+ * AUDIO — posrednik za kontakt obrazac (Cloudflare Worker).
  *
- * Zamjenjuje FormSubmit (SAD) rješenjem unutar EU-a:
- * preglednik -> ovaj Worker (izvršava se na EU-rubu za EU posjetitelje)
- * -> Brevo API (Francuska) -> e-pošta doktor@audio.hr.
+ * Zamjenjuje FormSubmit:
+ *   preglednik -> ovaj Worker -> e-pošta ustanove.
  *
- * Tajne (postavljaju se kao Worker Secrets, NIKAD u kodu/repou):
- *   BREVO_API_KEY   — API ključ iz Brevo računa
- *   SENDER_EMAIL    — verificirani pošiljatelj u Brevu (npr. forma@audio.hr)
- *   TO_EMAIL        — odredište (doktor@audio.hr)
- * Varijabla (obična, smije u kod/dashboard):
- *   ALLOW_ORIGIN    — https://audio.hr
+ * Slanje e-pošte, redom kojim se provjerava:
+ *   1. Cloudflare Email Sending (vezivanje `EMAIL`) — preporučeno. Bez dodatnog pružatelja i bez
+ *      API ključa. Na besplatnom planu šalje samo na potvrđene adrese, što je ovdje dovoljno.
+ *      Uvjet: DNS domene je na Cloudflareu i domena je uključena u Email Service.
+ *   2. Brevo API (tajna `BREVO_API_KEY`) — rezerva; radi i dok DNS još nije na Cloudflareu.
  *
- * Zaštita od zlouporabe (da netko skriptom ne potroši dnevnu Brevo kvotu i tiho ugasi obrazac):
- *   - prihvaća se samo zahtjev s Origin = ALLOW_ORIGIN (preglednik s audio.hr)
- *   - ograničenje učestalosti po IP adresi (best-effort, u memoriji Workera)
- *   - ograničenja duljine svih polja + provjera oblika e-mail adrese
+ * Postavke (Worker → Settings → Variables and Secrets / Bindings; NIKAD u kodu ni u repou):
+ *   EMAIL             vezivanje „Send Email" (put 1)
+ *   FROM_EMAIL        pošiljatelj na vlastitoj domeni, npr. obrazac@audio.hr
+ *   TO_EMAIL          odredište (potvrđena adresa), npr. doktor@audio.hr
+ *   ALLOW_ORIGIN      https://audio.hr
+ *   TURNSTILE_SECRET  tajna; ako je postavljena, svaki upit mora proći Turnstile provjeru
+ *   BREVO_API_KEY     tajna; samo za put 2
+ *
+ * Zaštita od zlouporabe:
+ *   - prihvaća se samo zahtjev s Origin = ALLOW_ORIGIN
+ *   - Turnstile (ako je uključen): provjera da je obrazac poslao čovjek
+ *   - skriveno polje (_honey), ograničenje učestalosti po IP adresi
+ *   - ograničenja duljine svih polja i provjera oblika e-mail adrese
+ *
+ * Poruka se u Workeru ne sprema i ne zapisuje u dnevnik.
  */
 
-// Best-effort rate limit: najviše LIMIT slanja po IP-u u WINDOW_MS (memorija jednog isolata).
+// Ograničenje učestalosti: najviše LIMIT slanja po IP-u u WINDOW_MS (u memoriji jedne instance).
 const LIMIT = 5;
 const WINDOW_MS = 10 * 60 * 1000;
 const hits = new Map();
@@ -30,8 +39,52 @@ function tooMany(ip) {
   if (hits.size > 5000) hits.clear(); // ne dopusti neograničen rast
   return list.length > LIMIT;
 }
+
 const EMAIL_RE = /^[^\s@<>"]+@[^\s@<>"]+\.[^\s@<>"]{2,}$/;
 const oneLine = (s) => s.replace(/[\r\n\t]+/g, ' ');
+const esc = (s) => s.replace(/[<>&]/g, (c) => ({ '<': '&lt;', '>': '&gt;', '&': '&amp;' }[c]));
+const field = (form, name) => (form.get(name) || '').toString().trim();
+
+async function turnstileOk(secret, token, ip) {
+  if (!token) return false;
+  const body = new URLSearchParams({ secret, response: token });
+  if (ip) body.set('remoteip', ip);
+  try {
+    const r = await fetch('https://challenges.cloudflare.com/turnstile/v0/siteverify', { method: 'POST', body });
+    const data = await r.json();
+    return data && data.success === true;
+  } catch {
+    return false;
+  }
+}
+
+async function sendViaCloudflare(env, msg) {
+  const out = {
+    to: msg.to,
+    from: msg.from,
+    subject: msg.subject,
+    html: msg.html,
+    text: msg.text,
+  };
+  if (msg.replyTo) out.replyTo = msg.replyTo;
+  await env.EMAIL.send(out); // baca iznimku ako slanje ne uspije
+}
+
+async function sendViaBrevo(env, msg) {
+  const r = await fetch('https://api.brevo.com/v3/smtp/email', {
+    method: 'POST',
+    headers: { 'api-key': env.BREVO_API_KEY, 'content-type': 'application/json', accept: 'application/json' },
+    body: JSON.stringify({
+      sender: { name: 'Web obrazac audio.hr', email: msg.from },
+      to: [{ email: msg.to }],
+      replyTo: msg.replyTo ? { email: msg.replyTo } : undefined,
+      subject: msg.subject,
+      htmlContent: msg.html,
+      textContent: msg.text,
+    }),
+  });
+  if (!r.ok) throw new Error('brevo ' + r.status);
+}
 
 export default {
   async fetch(request, env) {
@@ -40,22 +93,20 @@ export default {
       'Access-Control-Allow-Origin': origin,
       'Access-Control-Allow-Methods': 'POST, OPTIONS',
       'Access-Control-Allow-Headers': 'Content-Type, Accept',
+      Vary: 'Origin',
     };
 
     if (request.method === 'OPTIONS') return new Response(null, { status: 204, headers: cors });
-    if (request.method !== 'POST') {
-      return json({ success: false, error: 'method' }, 405, cors);
-    }
+    if (request.method !== 'POST') return json({ success: false, error: 'method' }, 405, cors);
 
-    // Samo zahtjevi iz preglednika s naše stranice (skripte/botovi bez ispravnog Origina -> odbij).
-    if (request.headers.get('Origin') !== origin) {
-      return json({ success: false, error: 'origin' }, 403, cors);
-    }
+    // Samo zahtjevi iz preglednika s naše stranice.
+    if (request.headers.get('Origin') !== origin) return json({ success: false, error: 'origin' }, 403, cors);
+
     const len = Number(request.headers.get('Content-Length') || 0);
     if (len > 20000) return json({ success: false, error: 'too-long' }, 413, cors);
-    if (tooMany(request.headers.get('CF-Connecting-IP') || 'unknown')) {
-      return json({ success: false, error: 'rate' }, 429, cors);
-    }
+
+    const ip = request.headers.get('CF-Connecting-IP') || '';
+    if (tooMany(ip || 'unknown')) return json({ success: false, error: 'rate' }, 429, cors);
 
     let form;
     try {
@@ -64,46 +115,55 @@ export default {
       return json({ success: false, error: 'bad-request' }, 400, cors);
     }
 
-    // Honeypot: ako je skriveno polje popunjeno -> bot. Vrati "uspjeh" (ne odaj zamku).
+    // Skriveno polje popunjeno -> robot. Vrati „uspjeh" da se zamka ne otkrije.
     if (form.get('_honey')) return json({ success: true }, 200, cors);
 
-    const ime = oneLine((form.get('ime') || '').toString().trim());
-    const email = (form.get('email') || '').toString().trim();
-    const vrsta = oneLine((form.get('vrsta') || '').toString().trim()).slice(0, 100);
-    const hzzo = oneLine((form.get('hzzo') || '').toString().trim()).slice(0, 10);
-    const poruka = (form.get('poruka') || '').toString().trim();
+    if (env.TURNSTILE_SECRET) {
+      const ok = await turnstileOk(env.TURNSTILE_SECRET, field(form, 'cf-turnstile-response'), ip);
+      if (!ok) return json({ success: false, error: 'captcha' }, 403, cors);
+    }
+
+    const ime = oneLine(field(form, 'ime'));
+    const email = field(form, 'email');
+    const vrsta = oneLine(field(form, 'vrsta')).slice(0, 100);
+    const hzzo = oneLine(field(form, 'hzzo')).slice(0, 10);
+    const poruka = field(form, 'poruka');
 
     if (!ime || !poruka) return json({ success: false, error: 'missing' }, 422, cors);
     if (ime.length > 200 || poruka.length > 5000) return json({ success: false, error: 'too-long' }, 422, cors);
     if (email && (email.length > 254 || !EMAIL_RE.test(email))) return json({ success: false, error: 'email' }, 422, cors);
 
-    const esc = (s) => s.replace(/[<>&]/g, (c) => ({ '<': '&lt;', '>': '&gt;', '&': '&amp;' }[c]));
-    const rows = [
+    const pairs = [
       ['Ime i prezime', ime],
       ['E-mail', email || '(nije ostavljen)'],
       ['Vrsta upita', vrsta || '-'],
       ['HZZO usluga', hzzo || '-'],
       ['Poruka', poruka],
-    ].map(([k, v]) => `<tr><td style="padding:4px 10px;font-weight:600;vertical-align:top">${esc(k)}</td><td style="padding:4px 10px;white-space:pre-wrap">${esc(v)}</td></tr>`).join('');
+    ];
+    const rows = pairs
+      .map(([k, v]) => `<tr><td style="padding:4px 10px;font-weight:600;vertical-align:top">${esc(k)}</td><td style="padding:4px 10px;white-space:pre-wrap">${esc(v)}</td></tr>`)
+      .join('');
 
-    const payload = {
-      sender: { name: 'Web obrazac audio.hr', email: env.SENDER_EMAIL },
-      to: [{ email: env.TO_EMAIL || 'doktor@audio.hr' }],
-      replyTo: email ? { email, name: ime } : undefined,
+    const msg = {
+      from: env.FROM_EMAIL || env.SENDER_EMAIL,
+      to: env.TO_EMAIL || 'doktor@audio.hr',
+      replyTo: email || undefined,
+      // U naslovu namjerno nema imena ni sadržaja poruke — naslov ostaje u zapisima isporuke.
       subject: 'Upit s web stranice — ' + (vrsta || 'Generalni upit'),
-      htmlContent: `<p>Novi upit s web stranice audio.hr:</p><table style="border-collapse:collapse">${rows}</table>`,
+      html: `<p>Novi upit s web stranice audio.hr:</p><table style="border-collapse:collapse">${rows}</table>`,
+      text: 'Novi upit s web stranice audio.hr\n\n' + pairs.map(([k, v]) => `${k}: ${v}`).join('\n'),
     };
 
+    if (!msg.from) return json({ success: false, error: 'config' }, 500, cors);
+
     try {
-      const r = await fetch('https://api.brevo.com/v3/smtp/email', {
-        method: 'POST',
-        headers: { 'api-key': env.BREVO_API_KEY, 'content-type': 'application/json', accept: 'application/json' },
-        body: JSON.stringify(payload),
-      });
-      if (!r.ok) return json({ success: false, error: 'mail-failed' }, 502, cors);
+      if (env.EMAIL && typeof env.EMAIL.send === 'function') await sendViaCloudflare(env, msg);
+      else if (env.BREVO_API_KEY) await sendViaBrevo(env, msg);
+      else return json({ success: false, error: 'config' }, 500, cors);
       return json({ success: true }, 200, cors);
     } catch {
-      return json({ success: false, error: 'relay-down' }, 502, cors);
+      // Namjerno bez zapisivanja pogreške sa sadržajem poruke.
+      return json({ success: false, error: 'mail-failed' }, 502, cors);
     }
   },
 };
