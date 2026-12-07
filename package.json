@@ -15,7 +15,7 @@
   "private": true,
   "homepage": "https://audio.hr",
   "dependencies": {
-    "@astrojs/markdoc": "^2.1.5",
+    "@astrojs/markdoc": "^2.1.6",
     "astro": "^7.0.7"
   }
 }
