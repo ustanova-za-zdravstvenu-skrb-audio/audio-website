@@ -20,7 +20,7 @@ Povezano: [`infrastruktura.pdf`](infrastruktura.pdf) (pregled za vlasnika), [`up
 | Repozitorij | GitHub `ustanova-za-zdravstvenu-skrb-audio/audio-website`, grana `main` = produkcija |
 | Hosting | GitHub Pages, vlastita domena `audio.hr` (`public/CNAME`) |
 | CMS | Pages CMS, `app.pagescms.org`; prečica `https://audio.hr/admin` (`src/pages/admin.astro`) |
-| Domena | registar .hr domena, na ime ustanove |
+| Domena | registar .hr domena (CARNET, `domene.hr`); pristup ima ravnatelj (poveznica za prijavu stiže na njegovu e-adresu). Vrijedi do **27.6.2027.**; produžuje se i naplaćuje svake godine, CARNET prije isteka šalje obavijest ravnatelju |
 | DNS zona | Bluehost (`ns1.bluehost.com`, `ns2.bluehost.com`) |
 | E-pošta `@audio.hr` | Bluehost (`mail.audio.hr` → `box2160.bluehost.com`) — nije dio stranice |
 | Kontakt obrazac | FormSubmit (`formsubmit.co`) → e-pošta ustanove |
@@ -33,6 +33,7 @@ Povezano: [`infrastruktura.pdf`](infrastruktura.pdf) (pregled za vlasnika), [`up
 |---|---|
 | `audio.hr` A | `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153` (GitHub Pages) |
 | `www.audio.hr` CNAME | `ustanova-za-zdravstvenu-skrb-audio.github.io` |
+| `_github-pages-challenge-ustanova-za-zdravstvenu-skrb-audio` TXT | potvrda domene u GitHub organizaciji (dodano 8.12.2026.) — **ne brisati**; bez njega netko drugi može vezati poddomenu uz svoju stranicu |
 
 Zapise za poštu (MX, SPF, DKIM, DMARC) **ne mijenjati** bez provjere s ustanovom — pošta je u svakodnevnoj upotrebi.
 
@@ -106,6 +107,7 @@ Provjera nakon objave: `gh run list` → zadnji „Deploy to GitHub Pages" je ze
 - Grana `main`: zabranjeno brisanje i prepisivanje povijesti, pravilo vrijedi i za administratore. Pull request nije obavezan — CMS mora moći spremati izravno.
 - GitHub Actions: dopuštene samo navedene akcije, sve vezane na SHA commita. Nova akcija traži i dopunu popisa dopuštenih (Settings → Actions → General).
 - Organizacija: obavezna dvostruka provjera prijave (2FA); članovi ne mogu brisati repozitorij ni mijenjati mu vidljivost.
+- Domena `audio.hr` potvrđena je u GitHub organizaciji (Settings → Pages → Verified domains), pa je nitko izvan organizacije ne može koristiti na GitHub Pagesu.
 - Dependabot: tjedni prijedlozi za npm i GitHub Actions. Prije spajanja mora proći `npm ci && npm run build`.
 
 ## 8. Kontakt obrazac
@@ -139,15 +141,17 @@ Probne poruke završavaju u pravom sandučiću ustanove — slati ih samo uz dog
 - Sadržaj se ne izmišlja: tekstovi, cijene, radno vrijeme i imena dolaze od ustanove.
 - Nakon svake objave provjeriti živu stranicu.
 
-## 11. Otvoreno (stanje 4.12.2026.)
+## 11. Otvoreno (stanje 8.12.2026.)
 
 | Što | Ovisi o |
 |---|---|
-| Kopija izvan GitHuba (Codeberg) | namjenski račun ustanove |
-| Vanjski nadzor (UptimeRobot) | namjenski račun ustanove |
+| Kopija izvan GitHuba (Codeberg) | račun na adresi ravnatelja, izvođač kao član |
+| Vanjski nadzor (UptimeRobot) | račun na adresi ravnatelja, dva primatelja alarma |
 | Obrazac preko vlastitog posrednika (Cloudflare) umjesto FormSubmita — **prvo nakon selidbe DNS-a** | Cloudflare račun ustanove; DNS na Cloudflareu |
 | Hosting i DNS na Cloudflare; repozitorij tada privatan | Cloudflare račun; promjena nameservera |
-| Gašenje starog hostinga (Bluehost) | odluka kamo ide pošta `@audio.hr` |
+| SPF zapis: ukloniti IP adresu `157.230.22.229` (ravnatelj ne zna čija je) | pregled DMARC izvještaja; adresa za izvještaje postavljena je 8.12.2026. |
 | DMARC s `p=none` na strožu politiku | uređeni SPF/DKIM za poštu |
+
+**Riješeno 8.12.2026.:** stara WordPress stranica uklonjena je sa starog hostinga (datoteke i baza; kopiju čuva ravnatelj); domena potvrđena u GitHubu; uklonjeni DNS zapisi `webmail`, `ftp` i `cpanel`; DMARC zapisu dodana adresa za izvještaje (`rua`), politika i dalje `p=none`. Stari hosting (Bluehost) **ostaje** — na njemu je pošta `@audio.hr`; selidba pošte nije u planu (odluka izvođača, 9.12.2026.).
 
 Ovaj odjeljak se pri završetku projekta zamjenjuje konačnim stanjem.

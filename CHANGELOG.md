@@ -9,6 +9,16 @@ Kronološki popis svih promjena na web stranici **Ustanove za zdravstvenu skrb A
 
 ---
 
+## 2026-12-08 — Poziv s ravnateljem: čišćenje starog hostinga i zaštita domene
+Izmjene su napravljene izvan repozitorija (DNS, stari hosting, GitHub postavke); stranica, DNS zapisi pošte i poslužitelj pošte provjeravani su izvana tijekom i nakon poziva. Dokumentacija je usklađena 9.12.
+- **Stara WordPress stranica uklonjena** sa starog hostinga (datoteke i baza). Bila je i dalje dostupna s interneta (na pomoćnoj adresi starog hostinga), iako ju je zamijenila ova stranica. Kopiju čuva ravnatelj.
+- **Domena `audio.hr` potvrđena u GitHub organizaciji** (TXT zapis `_github-pages-challenge-…`). Zapis mora ostati u DNS-u.
+- **DNS:** uklonjeni zapisi `webmail`, `ftp` i `cpanel`. Izvoz cijele zone prije izmjena čuva izvođač. MX, SPF i DKIM zapisi nisu dirani.
+- **DMARC** zapisu dodana adresa za izvještaje (`rua`); politika ostaje `p=none`. SPF nije mijenjan — čeka pregled izvještaja.
+- Ravnateljev GitHub račun: dvostruka provjera aplikacijom kao glavnom metodom (SMS ostaje rezerva), kodovi za oporavak preuzeti. Stara javna kopija koda na osobnom računu obrisana.
+- Domena vrijedi do 27.6.2027.; produžuje se svake godine.
+- **Dok.:** `upute/tehnicka-dokumentacija.md` i `upute/infrastruktura` usklađeni s novim stanjem. Stari hosting ostaje zbog pošte.
+
 ## 2026-12-04 — Kontakt obrazac: pripremljen prelazak na Cloudflare (nije uključeno)
 - **Zašto:** provjera FormSubmita pokazala je da servis ne navodi pravnu osobu ni mjesto poslužitelja, ne nudi ugovor o obradi podataka i čuva poruke 30 dana. Za zdravstvenu ustanovu to treba zamijeniti.
 - **Novi plan:** poruku šalje vlastiti Worker preko **Cloudflare Email Sending** (od 11/2026. dostupno na besplatnom planu, na potvrđene adrese) — Brevo više nije potreban i ostaje samo kao rezervni put u istom kodu. Uvjet: DNS domene na Cloudflareu.
