@@ -9,6 +9,11 @@ Kronološki popis svih promjena na web stranici **Ustanove za zdravstvenu skrb A
 
 ---
 
+## 2026-12-15 — Nadogradnja paketa i čišćenje pomoćnih repozitorija
+- **Paketi:** Astro 7.4.14 → 7.5.1, `@astrojs/markdoc` 2.1.5 → 2.1.7. Pomoćni paket `css-what` prisilno podignut na 8.1.0 (`overrides` u `package.json`) jer GitHub za stariju inačicu javlja dva sigurnosna upozorenja srednje težine, a automatski ispravak nije bio moguć. Paket radi samo pri izgradnji stranice. Kad `svgo` počne sam tražiti inačicu 8.1 ili noviju, `overrides` se može maknuti.
+- **Provjera:** izgrađena stranica prije i poslije nadogradnje je istovjetna (svih 35 datoteka); `npm audit` 0; provjere posrednika za obrazac 25/25.
+- **Obrisani repozitoriji** `sub-webmail`, `sub-ftp`, `sub-cpanel` u organizaciji. Čuvali su tri poddomene dok su postojali njihovi DNS zapisi; zapisi su obrisani 8.12., pa repozitoriji više nisu trebali.
+
 ## 2026-12-08 — Poziv s ravnateljem: čišćenje starog hostinga i zaštita domene
 Izmjene su napravljene izvan repozitorija (DNS, stari hosting, GitHub postavke); stranica, DNS zapisi pošte i poslužitelj pošte provjeravani su izvana tijekom i nakon poziva. Dokumentacija je usklađena 9.12.
 - **Stara WordPress stranica uklonjena** sa starog hostinga (datoteke i baza). Bila je i dalje dostupna s interneta (na pomoćnoj adresi starog hostinga), iako ju je zamijenila ova stranica. Kopiju čuva ravnatelj.
