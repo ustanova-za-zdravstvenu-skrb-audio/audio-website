@@ -129,7 +129,7 @@ Probne poruke završavaju u pravom sandučiću ustanove — slati ih samo uz dog
 
 ## 9. Nadzor i rezervna kopija
 
-- `monitor.yml`: provjerava naslovnicu, ključne podstranice i certifikat. Pokreće se nakon svake objave (`workflow_run`) i po rasporedu (`7,37 * * * *`). **Zakazana pokretanja GitHub u ovom repozitoriju dosad nije izvršio nijednom**, pa stalni nadzor mora biti vanjski.
+- `monitor.yml`: provjerava naslovnicu, ključne podstranice i certifikat. Pokreće se nakon svake objave (`workflow_run`) i po rasporedu (`7,37 * * * *`). **Zakazana pokretanja GitHub izvršava rijetko**: od 4.12.2026. oko dvaput dnevno umjesto dvaput na sat (provjereno 15.12.2026.; 25 pokretanja, sva uspješna), pa stalni nadzor mora biti vanjski.
 - `mirror.yml`: gura cijeli repozitorij na drugu Git platformu nakon svakog pusha i ponedjeljkom. Preskače se dok nisu postavljeni secret `MIRROR_TOKEN` te varijable `MIRROR_USER` i `MIRROR_URL` (adresa bez `https://`).
 - Vraćanje od nule: klonirati → `npm ci` → `npm run build` → objaviti `dist/` na bilo kojem hostingu za statične stranice. Provjereno 3.12.2026.
 
@@ -149,7 +149,7 @@ Probne poruke završavaju u pravom sandučiću ustanove — slati ih samo uz dog
 | Vanjski nadzor (UptimeRobot) | račun na adresi ravnatelja, dva primatelja alarma |
 | Obrazac preko vlastitog posrednika (Cloudflare) umjesto FormSubmita — **prvo nakon selidbe DNS-a** | Cloudflare račun ustanove; DNS na Cloudflareu |
 | Hosting i DNS na Cloudflare; repozitorij tada privatan | Cloudflare račun; promjena nameservera |
-| SPF zapis: ukloniti IP adresu `157.230.22.229` (ravnatelj ne zna čija je) | pregled DMARC izvještaja; adresa za izvještaje postavljena je 8.12.2026. |
+| SPF zapis: ukloniti IP adresu `157.230.22.229` (ravnatelj ne zna čija je). Izvještaji za 8.–14.12.2026. pregledani su 15.12.: 443 poruke, sve s poslužitelja pružatelja pošte, ta adresa se ne pojavljuje | izmjena DNS zapisa (pristup ravnatelja) |
 | DMARC s `p=none` na strožu politiku | uređeni SPF/DKIM za poštu |
 
 **Riješeno 8.12.2026.:** stara WordPress stranica uklonjena je sa starog hostinga (datoteke i baza; kopiju čuva ravnatelj); domena potvrđena u GitHubu; uklonjeni DNS zapisi `webmail`, `ftp` i `cpanel`; DMARC zapisu dodana adresa za izvještaje (`rua`), politika i dalje `p=none`. Stari hosting (Bluehost) **ostaje** — na njemu je pošta `@audio.hr`; selidba pošte nije u planu (odluka izvođača, 9.12.2026.).

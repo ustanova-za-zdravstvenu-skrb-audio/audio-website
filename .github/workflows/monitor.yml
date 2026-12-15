@@ -9,7 +9,7 @@ on:
   schedule:
     # Namjerno NE na puni sat/pola sata: GitHub u tim terminima odgađa ili preskače zakazane poslove.
     - cron: '7,37 * * * *'
-  # Rezerva: GitHub u ovom repozitoriju dosad nije pokrenuo nijedan zakazani posao,
+  # Rezerva: GitHub zakazane poslove u ovom repozitoriju pokreće rijetko (oko dvaput dnevno),
   # pa se provjera pokreće i nakon svake objave stranice.
   workflow_run:
     workflows: ['Deploy to GitHub Pages']
