@@ -16,7 +16,7 @@
   "homepage": "https://audio.hr",
   "dependencies": {
     "@astrojs/markdoc": "^2.1.7",
-    "astro": "^7.5.1"
+    "astro": "^7.5.2"
   },
   "overrides": {
     "css-what": "^8.1.0"
